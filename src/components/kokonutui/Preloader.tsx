@@ -1,53 +1,50 @@
 "use client";
 
-/**
- * @author: @dorianbaffier
- * @description: Dynamic Text
- * @version: 1.0.0
- * @date: 2025-06-26
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- */
-
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-interface Greeting {
-  text: string;
-  language: string;
-}
+// This variable lives OUTSIDE the component.
+// It resets to false on refresh (F5), but stays true during Navbar navigation.
+let hasPlayedVisible = false;
 
-const greetings: Greeting[] = [
+const greetings = [
     { text: "Welcome", language: "English" },
+    { text: "স্বাগতম", language: "Bengali" },
     { text: "Bienvenue", language: "French" },
-    { text: "স্বাগতম", language: "Bengali" },      // Added here
     { text: "Willkommen", language: "German" },
     { text: "ようこそ", language: "Japanese" },
     { text: "환영합니다", language: "Korean" },
-    { text: "Benvenuti", language: "Italian" },
-    { text: "Welcome", language: "English" },     // Final landing
 ];
 
-const DynamicText = () => {
+const Preloader = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isLoaderVisible, setIsLoaderVisible] = useState(true);
+    const [isLoaderVisible, setIsLoaderVisible] = useState(false);
 
     useEffect(() => {
-        // 1. Cycle through greetings
-        const interval = setInterval(() => {
-            setCurrentIndex((prevIndex) => {
-                if (prevIndex >= greetings.length - 1) {
-                    clearInterval(interval);
-                    setTimeout(() => setIsLoaderVisible(false), 500);
-                    return prevIndex;
-                }
-                return prevIndex + 1;
-            });
-        }, 350);
+        if (!hasPlayedVisible) {
+            setIsLoaderVisible(true);
+            document.body.style.overflow = "hidden";
 
-        return () => clearInterval(interval);
+            const interval = setInterval(() => {
+                setCurrentIndex((prevIndex) => {
+                    if (prevIndex >= greetings.length - 1) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            setIsLoaderVisible(false);
+                            hasPlayedVisible = true; // Mark as played
+                            document.body.style.overflow = "unset";
+                        }, 500);
+                        return prevIndex;
+                    }
+                    return prevIndex + 1;
+                });
+            }, 250);
+
+            return () => clearInterval(interval);
+        }
     }, []);
+
+    if (hasPlayedVisible) return null;
 
     return (
         <AnimatePresence>
@@ -55,7 +52,7 @@ const DynamicText = () => {
                 <motion.div
                     key="loader-container"
                     initial={{ opacity: 1 }}
-                    exit={{ y: "-100vh" }} // This "lifts" the curtain
+                    exit={{ y: "-100vh" }}
                     transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
                     className="fixed inset-0 z-[9999] flex items-center justify-center bg-zinc-950 text-white"
                 >
@@ -69,7 +66,6 @@ const DynamicText = () => {
                                 transition={{ duration: 0.2, ease: "easeOut" }}
                                 className="flex items-center gap-3 font-medium text-3xl tracking-tight"
                             >
-                                {/* The KokonutUI Dot */}
                                 <div className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
                                 {greetings[currentIndex].text}
                             </motion.div>
@@ -81,4 +77,4 @@ const DynamicText = () => {
     );
 };
 
-export default DynamicText;
+export default Preloader;
