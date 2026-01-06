@@ -37,7 +37,7 @@ const HeroSection = () => {
                             Achinta Siddhanta
                         </span>
                         <span> </span>
-                        <span className="text-lg sm:text-2xl leading-10 opacity-80">a Full Stack Developer</span>
+                        <span className="text-lg sm:text-2xl leading-10 opacity-80 block sm:inline">a Full Stack Developer</span>
                     </p>
 
                     <div className="flex flex-wrap gap-4 justify-center">
