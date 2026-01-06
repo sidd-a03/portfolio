@@ -7,18 +7,20 @@ import { CommandKey } from "@/components/CommandKey";
 
 export default function Header() {
     return (
-        <header className="fixed top-0 left-0 w-full z-50">
+        <header className="fixed top-0 left-0 w-full z-[100] pointer-events-none">
             <div className="grid grid-cols-[auto_1fr_auto] items-center px-6 pt-6">
 
-                <Link href="/" className="text-white font-semibold text-lg select-none">
+                <Link href="/" className="text-white font-semibold text-lg select-none pointer-events-auto">
                     <Image src="/assets/images/portfolio_logo.png" alt={"Logo"} width={50} height={50} />
                 </Link>
 
-                <div className="flex justify-center">
+                <div className="flex justify-center pointer-events-auto">
                     <Navbar />
                 </div>
 
-                <CommandKey />
+                <div className="pointer-events-auto">
+                    <CommandKey />
+                </div>
             </div>
         </header>
     );
