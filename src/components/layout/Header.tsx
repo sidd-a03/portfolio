@@ -18,13 +18,6 @@ export default function Header() {
                     <Navbar />
                 </div>
 
-                {/*<button*/}
-                {/*    className="flex gap-1 cursor-pointer text-white/70 hover:text-white transition"*/}
-                {/*    aria-label="Command Menu"*/}
-                {/*>*/}
-                {/*    <Command size={20} />*/}
-                {/*    <span>K</span>*/}
-                {/*</button>*/}
                 <CommandKey />
             </div>
         </header>
