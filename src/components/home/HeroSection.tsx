@@ -1,5 +1,5 @@
 "use client";
-import Particles from "@/components/particles/Particles";
+import Particles from "@/components/particles/Particles"
 
 const HeroSection = () => {
     return (
@@ -34,6 +34,7 @@ const HeroSection = () => {
                         <span className="text-neutral-200">
                             Achinta Siddhanta
                         </span>
+                        <span> </span>
                         <span className="text-sm sm:text-2xl leading-10 opacity-80">a Full Stack Developer</span>
                     </p>
 
