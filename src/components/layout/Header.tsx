@@ -4,7 +4,6 @@ import Navbar from "@/components/ui/Navbar";
 import Link from "next/link";
 import Image from "next/image";
 import { CommandKey } from "@/components/CommandKey";
-import GlassSurface from "../GlassSurface";
 
 export default function Header() {
     return (
