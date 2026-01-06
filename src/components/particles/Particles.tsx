@@ -138,7 +138,7 @@ const Particles: React.FC<ParticlesProps> = ({
       const width = container.clientWidth;
       const height = container.clientHeight;
       renderer.setSize(width, height);
-      camera.perspective({ aspect: gl.canvas.width / gl.canvas.height });
+      camera.perspective({ aspect: width / height });
     };
     window.addEventListener('resize', resize, false);
     resize();

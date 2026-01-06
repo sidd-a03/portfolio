@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Outfit, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+import Preloader from "@/components/kokonutui/Preloader";
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
+const outfit = Outfit({
     subsets: ["latin"],
+    variable: "--font-outfit",
+    display: "swap",
 });
 
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
     subsets: ["latin"],
+    weight: "400",
+    variable: "--font-instrument",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,11 +29,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      <body className={`${outfit.variable} ${instrumentSerif.variable} min-h-screen flex flex-col antialiased`}
       >
-      {/*<Preloader />*/}
+      <Preloader />
       <Header />
-      <main>{children}</main>
+      <main className="flex-1">{children}</main>
       </body>
     </html>
   );

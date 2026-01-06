@@ -3,60 +3,51 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-// This variable lives OUTSIDE the component.
-// It resets to false on refresh (F5), but stays true during Navbar navigation.
-let hasPlayedVisible = false;
-
 const greetings = [
-    { text: "Welcome", language: "English" },
-    { text: "স্বাগতম", language: "Bengali" },
-    { text: "Bienvenue", language: "French" },
-    { text: "Willkommen", language: "German" },
-    { text: "ようこそ", language: "Japanese" },
-    { text: "환영합니다", language: "Korean" },
+    { text: "Hello", language: "English" },
+    { text: "নমস্কার", language: "Bengali" },
+    { text: "こんにちは", language: "Japanese" },
+    { text: "Bonjour", language: "French" },
+    { text: "Hola", language: "Spanish" },
+    { text: "안녕하세요", language: "Korean" }
 ];
 
-const Preloader = () => {
+const PreLoader = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isLoaderVisible, setIsLoaderVisible] = useState(false);
+    const [isLoaderVisible, setIsLoaderVisible] = useState(true);
 
     useEffect(() => {
-        if (!hasPlayedVisible) {
-            setIsLoaderVisible(true);
-            document.body.style.overflow = "hidden";
+        const interval = setInterval(() => {
+            setCurrentIndex((prevIndex) => {
+                if (prevIndex >= greetings.length - 1) {
+                    clearInterval(interval);
+                    setTimeout(() => setIsLoaderVisible(false), 500);
+                    return prevIndex;
+                }
+                return prevIndex + 1;
+            });
+        }, 250);
 
-            const interval = setInterval(() => {
-                setCurrentIndex((prevIndex) => {
-                    if (prevIndex >= greetings.length - 1) {
-                        clearInterval(interval);
-                        setTimeout(() => {
-                            setIsLoaderVisible(false);
-                            hasPlayedVisible = true; // Mark as played
-                            document.body.style.overflow = "unset";
-                        }, 500);
-                        return prevIndex;
-                    }
-                    return prevIndex + 1;
-                });
-            }, 250);
-
-            return () => clearInterval(interval);
-        }
+        return () => clearInterval(interval);
     }, []);
 
-    if (hasPlayedVisible) return null;
-
     return (
-        <AnimatePresence>
+        <AnimatePresence mode="wait">
             {isLoaderVisible && (
                 <motion.div
                     key="loader-container"
-                    initial={{ opacity: 1 }}
+                    initial={{ y: 0 }}
                     exit={{ y: "-100vh" }}
                     transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
                     className="fixed inset-0 z-[9999] flex items-center justify-center bg-zinc-950 text-white"
                 >
-                    <div className="relative flex h-16 w-60 items-center justify-center overflow-visible">
+
+                    <motion.div
+                        initial={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }} // Fades text out faster than the slide
+                        className="relative flex h-16 w-60 items-center justify-center overflow-visible"
+                    >
                         <AnimatePresence mode="popLayout">
                             <motion.div
                                 key={currentIndex}
@@ -70,11 +61,11 @@ const Preloader = () => {
                                 {greetings[currentIndex].text}
                             </motion.div>
                         </AnimatePresence>
-                    </div>
+                    </motion.div>
                 </motion.div>
             )}
         </AnimatePresence>
     );
 };
 
-export default Preloader;
+export default PreLoader;

@@ -1,21 +1,49 @@
-"use client"
+"use client";
 import Particles from "@/components/particles/Particles";
 
 const HeroSection = () => {
     return (
-        <div style={{ width: '100%', height: '600px', position: 'relative' }}>
-            <Particles
-                particleColors={['#ffffff', '#ffffff']}
-                particleCount={2000}
-                particleSpread={15}
-                speed={0.1}
-                particleBaseSize={100}
-                moveParticlesOnHover={false}
-                alphaParticles={true}
-                disableRotation={false}
-            />
-        </div>
+        <section className="relative  min-h-screen w-full overflow-hidden">
+            <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
+                <div className="h-full w-full">
+                    <Particles
+                        particleColors={["#ffffff", "#ffffff"]}
+                        particleCount={2000}
+                        particleSpread={15}
+                        speed={0.1}
+                        particleBaseSize={100}
+                        moveParticlesOnHover={false}
+                        alphaParticles={true}
+                        sizeRandomness={1}
+                        disableRotation={false}
+                    />
+                </div>
+            </div>
+
+            <div className="relative z-10 grid min-h-screen place-items-center px-4 text-center">
+                <div className="flex max-w-[900px] flex-col items-center gap-4 text-white">
+                    <h1 className="font-instrument [&_*]:font-instrument text-4xl sm:text-5xl md:text-6xl tracking-tight leading-16">
+                        Creative Developer
+                        <br />
+                        building thoughtful web experiences
+                    </h1>
+
+
+                    <p className="font-outfit mt-4 text-sm sm:text-2xl leading-8 text-white/70">
+                        Hello, I&apos;m{" "}
+                        <span className="text-neutral-200">
+                            Achinta Siddhanta
+                        </span>
+                        <span className="text-sm sm:text-2xl leading-10 opacity-80">a Full Stack Developer</span>
+                    </p>
+
+
+
+                </div>
+            </div>
+
+        </section>
     );
-}
+};
 
 export default HeroSection;
