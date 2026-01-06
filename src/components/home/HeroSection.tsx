@@ -28,7 +28,6 @@ const HeroSection = () => {
                         building thoughtful web experiences
                     </h1>
 
-
                     <p className="font-outfit mt-4 text-sm sm:text-2xl leading-8 text-white/70">
                         Hello, I&apos;m{" "}
                         <span className="text-neutral-200">
@@ -38,9 +37,8 @@ const HeroSection = () => {
                         <span className="text-sm sm:text-2xl leading-10 opacity-80">a Full Stack Developer</span>
                     </p>
 
-
-
                 </div>
+
             </div>
 
         </section>
