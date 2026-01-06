@@ -54,6 +54,12 @@ function CommandDialog({
         className={cn("overflow-hidden p-0 bg-black/70 backdrop-blur-md border border-white/10 shadow-2xl rounded-2xl", className)}
         showCloseButton={showCloseButton}
         {...contentProps}
+        onOpenAutoFocus={(e) => {
+          // Check if screen is mobile (e.g., width < 768px)
+          if (window.innerWidth < 768) {
+             e.preventDefault() 
+          }
+        }}
       >
         <Command className="[&_[cmdk-group-heading]]:text-muted-foreground **:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group]]:px-2 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
