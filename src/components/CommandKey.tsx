@@ -38,14 +38,30 @@ export function CommandKey() {
         return () => document.removeEventListener("keydown", down)
     }, [])
 
+    const buttonRef = React.useRef<HTMLParagraphElement>(null)
+
     return (
         <>
-            <p className="text-muted-foreground text-sm">
+            <p ref={buttonRef} className="text-muted-foreground text-sm cursor-pointer" onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setOpen((open) => !open);
+            }}>
                 <kbd className="bg-white/5 border border-gray-500/20 backdrop-blur-lg text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded-md py-3 px-1.5 font-mono font-medium opacity-100 select-none">
                     <span className="text-xl"> <Command /> </span>
                 </kbd>
             </p>
-            <CommandDialog open={open} onOpenChange={setOpen}>
+            <CommandDialog
+                open={open}
+                onOpenChange={setOpen}
+                contentProps={{
+                    onPointerDownOutside: (e: any) => {
+                        if (buttonRef.current && (e.target as Node) && buttonRef.current.contains(e.target as Node)) {
+                            e.preventDefault();
+                        }
+                    }
+                }}
+            >
                 <CommandInput placeholder="Type a command or search..." />
                 <CommandList className={"max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent hover:scrollbar-thumb-white/30"
                 }>
