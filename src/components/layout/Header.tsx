@@ -1,7 +1,9 @@
-import { Command } from "lucide-react";
+"use client"
+
 import Navbar from "@/components/ui/Navbar";
 import Link from "next/link";
 import Image from "next/image";
+import { CommandKey } from "@/components/CommandKey";
 
 export default function Header() {
     return (
@@ -16,13 +18,14 @@ export default function Header() {
                     <Navbar />
                 </div>
 
-                <button
-                    className="text-white/70 hover:text-white transition"
-                    aria-label="Command Menu"
-                >
-                    <Command size={20} />
-                </button>
-
+                {/*<button*/}
+                {/*    className="flex gap-1 cursor-pointer text-white/70 hover:text-white transition"*/}
+                {/*    aria-label="Command Menu"*/}
+                {/*>*/}
+                {/*    <Command size={20} />*/}
+                {/*    <span>K</span>*/}
+                {/*</button>*/}
+                <CommandKey />
             </div>
         </header>
     );
