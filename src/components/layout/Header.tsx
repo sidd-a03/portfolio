@@ -1,5 +1,3 @@
-"use client"
-
 import Navbar from "@/components/ui/Navbar";
 import Link from "next/link";
 import Image from "next/image";

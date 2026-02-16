@@ -1,4 +1,3 @@
-"use client";
 import Particles from "@/components/particles/Particles"
 import { HoverBorderGradient } from "../ui/hover-border-gradient";
 import { ArrowRight } from "lucide-react";
@@ -53,9 +52,9 @@ const HeroSection = () => {
                          <CopyButton
                             content="achintasiddhanta0304@gmail.com"
                             initialText="Copy my email"
-                            copiedText="Copied to clipboard"
+                            copiedText="Copied!"
                             variant="outline"
-                            className="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300 h-full text-lg px-6"
+                            className="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300 h-full text-lg px-6 w-[170px] justify-center"
                         />
                     </div>
 
