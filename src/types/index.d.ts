@@ -1,7 +1,8 @@
 import { LucideIcon } from "lucide-react";
+import type { IconType } from "react-icons";
 
 export interface ItemTypes {
-    icon: LucideIcon;
+    icon: LucideIcon | IconType;
     title: string;
     url: string;
 }

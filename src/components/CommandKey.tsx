@@ -3,13 +3,7 @@
 import * as React from "react"
 import {
     Command,
-    CreditCard,
-    FolderKanban, Github,
-    Hamburger,
-    House, Instagram, Linkedin,
-    Menu,
-    Settings, Twitter,
-    User, XIcon,
+    Menu
 } from "lucide-react"
 
 import {

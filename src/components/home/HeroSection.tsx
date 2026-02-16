@@ -1,7 +1,6 @@
 import Particles from "@/components/particles/Particles"
-import { HoverBorderGradient } from "../ui/hover-border-gradient";
-import { ArrowRight } from "lucide-react";
 import { CopyButton } from "../ui/copy-button";
+import LetsConnectButton from "../LetsConnectButton";
 
 const HeroSection = () => {
     return (
@@ -40,14 +39,8 @@ const HeroSection = () => {
                     </p>
 
                     <div className="flex flex-wrap gap-4 justify-center">
-                        <HoverBorderGradient
-                            containerClassName="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300"
-                            as="button"
-                            className="dark:bg-black bg-white text-black dark:text-white flex items-center space-x-2 text-lg"
-                        >
-                            <span>Let&apos;s connect</span>
-                            <ArrowRight className="size-5" />
-                        </HoverBorderGradient>
+
+                        <LetsConnectButton />
 
                          <CopyButton
                             content="achintasiddhanta0304@gmail.com"
