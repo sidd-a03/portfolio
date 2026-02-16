@@ -1,95 +1,65 @@
-import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
-import { BellIcon, Share2Icon, Terminal } from "lucide-react"
+import { BellIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { BentoCard, BentoGrid } from "./ui/bento-grid"
 import { Marquee } from "./ui/marquee"
 import { AnimatedSpan, TypingAnimation, TerminalComponent } from "./ui/terminal"
 import { AnimatedNotificationList } from "./Notification"
+import { Globe } from "./ui/globe"
+import { files, row1, row2, row3 } from "@/constants"
+import TechStackCard from "./TechStackCard"
+import * as si from "simple-icons";
+import TechBadge from "./TechStackCard"
+import GradientText from "./gradient-text/GradientText"
+import { CopyButton } from "./ui/copy-button"
 
-const files = [
-  {
-    name: "bitcoin.pdf",
-    body: "Bitcoin is a cryptocurrency invented in 2008 by an unknown person or group of people using the name Satoshi Nakamoto.",
-  },
-  {
-    name: "finances.xlsx",
-    body: "A spreadsheet or worksheet is a file made of rows and columns that help sort data, arrange data easily, and calculate numerical data.",
-  },
-  {
-    name: "logo.svg",
-    body: "Scalable Vector Graphics is an Extensible Markup Language-based vector image format for two-dimensional graphics with support for interactivity and animation.",
-  },
-  {
-    name: "keys.gpg",
-    body: "GPG keys are used to encrypt and decrypt email, files, directories, and whole disk partitions and to authenticate messages.",
-  },
-  {
-    name: "seed.txt",
-    body: "A seed phrase, seed recovery phrase or backup seed phrase is a list of words which store all the information needed to recover Bitcoin funds on-chain.",
-  },
-]
 
 const features = [
   {
-    Icon: FileTextIcon,
-    name: "Save your files",
-    description: "We automatically save your files as you type.",
-    href: "#",
-    cta: "Learn more",
-    className: "col-span-3 lg:col-span-1",
+    className: "col-span-3 lg:col-span-1 pt-4",
     background: (
-      <Marquee
-        pauseOnHover
-        className="absolute top-10 [mask-image:linear-gradient(to_top,transparent_40%,#000_100%)] [--duration:20s]"
-      >
-        {files.map((f, idx) => (
-          <figure
-            key={idx}
-            className={cn(
-              "relative w-32 cursor-pointer overflow-hidden rounded-xl border p-4",
-              "border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]",
-              "dark:border-gray-50/[.1] dark:bg-gray-50/[.10] dark:hover:bg-gray-50/[.15]",
-              "transform-gpu blur-[1px] transition-all duration-300 ease-out hover:blur-none"
-            )}
+      <div className="flex flex-col items-center justify-center py-5 sm:py-8">
+        <div className="mb-6 flex justify-center text-xl font-bold text-foreground sm:text-2xl md:text-3xl">
+          <GradientText
+            colors={["#f9a8d4", "#d8b4fe", "#818cf8"]}
+            animationSpeed={3}
+            showBorder={false}
+            className="font-instrument font-light"
           >
-            <div className="flex flex-row items-center gap-2">
-              <div className="flex flex-col">
-                <figcaption className="text-sm font-medium dark:text-white">
-                  {f.name}
-                </figcaption>
-              </div>
-            </div>
-            <blockquote className="mt-2 text-xs">{f.body}</blockquote>
-          </figure>
+            My Tech Stack
+          </GradientText>
+        </div>
+
+    <div className="w-full max-w-4xl px-4">
+      <Marquee className="mb-4 [--duration:40s]" pauseOnHover>
+        {row1.map((icon) => (
+          <div key={icon.title} className="mx-0.5">
+            <TechStackCard icon={icon} />
+          </div>
         ))}
       </Marquee>
-    ),
-  },
-  {
-    Icon: FileTextIcon,
-    className: "col-span-3 lg:col-span-1",
 
-  },
-  {
-    Icon: BellIcon,
-    name: "Notifications",
-    description: "Get notified when something happens.",
-    className: "col-span-3 lg:row-span-2 lg:col-span-1 pt-10",
-    background: (
-      <AnimatedNotificationList />
+      <Marquee reverse className="mb-4 [--duration:40s]" pauseOnHover>
+        {row2.map((icon) => (
+          <div key={icon.title} className="mx-0.5">
+            <TechStackCard icon={icon} />
+          </div>
+        ))}
+      </Marquee>
+
+      <Marquee className="[--duration:40s]" pauseOnHover>
+        {row3.map((icon) => (
+          <div key={icon.title} className="mx-0.5">
+            <TechStackCard icon={icon} />
+          </div>
+        ))}
+      </Marquee>
+    </div>
+  </div>
     ),
   },
   {
-    Icon: Share2Icon,
-    name: "Integrations",
-    description: "Supports 100+ integrations and counting.",
-    href: "#",
-    cta: "Learn more",
-    className: "col-span-3 lg:col-span-1 lg:row-span-2",
-  },
-  {
-    className: "col-span-3 lg:col-span-1 px-4 py-4",
+    className: "col-span-3 lg:col-span-1 px-4 py-10",
     background: (
         <TerminalComponent className="">
             <TypingAnimation delay={0}>$ cd projects</TypingAnimation>
@@ -109,12 +79,39 @@ const features = [
                 Local: http://localhost:3000
             </AnimatedSpan>
         </TerminalComponent>
+    )
+  },
+  {
+    Icon: BellIcon,
+    name: "Notifications",
+    description: "Get notified when something happens.",
+    className: "col-span-3 lg:row-span-2 lg:col-span-1 pt-10",
+    background: (
+      <AnimatedNotificationList />
     ),
   },
   {
-    Icon: FileTextIcon,
-    name: "Save your files",
-    description: "We automatically save your files as you type.",
+    className: "col-span-3 lg:col-span-1 lg:row-span-2",
+    background: (
+        <Globe />
+    )
+  },
+  {
+    className: "col-span-3 lg:col-span-1",
+        background: (
+        <div className="flex flex-col items-center justify-center h-full w-full gap-4 p-4 text-center">
+            <h2 className="font-instrument font-light text-2xl md:text-3xl">Let&apos;s Work Together</h2>
+            <CopyButton
+                content="achintasiddhanta0304@gmail.com"
+                initialText="Copy my email"
+                copiedText="Copied!"
+                variant="outline"
+                className="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300 text-sm md:text-base px-6 py-2 border-white/10 bg-white/5 backdrop-blur-sm"
+            />
+        </div>
+    )
+  },
+  {
     href: "/projects",
     cta: "Projects",
     className: "col-span-3 lg:col-span-2",
@@ -145,7 +142,8 @@ const features = [
         ))}
       </Marquee>
     ),
-  }  
+  },
+    
 ]
 
 export function Bento() {

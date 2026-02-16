@@ -119,7 +119,7 @@ export function AnimatedNotificationList({
   
   const containerRef = useRef(null);  
   const isInView = useInView(containerRef, {
-    once: false,
+    once: true,
     amount: 0.3,
   });
   return (

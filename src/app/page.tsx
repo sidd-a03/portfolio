@@ -5,7 +5,9 @@ export default function Home() {
   return (
       <main className="min-h-screen">
           <HeroSection />
-          <Bento/>
+          <div className="px-8 md:px-14">
+            <Bento/>
+          </div>
       </main>
   );
 }

@@ -6,3 +6,8 @@ export interface ItemTypes {
     title: string;
     url: string;
 }
+
+export interface FileTypes {
+    name: string;
+    body: string;
+}

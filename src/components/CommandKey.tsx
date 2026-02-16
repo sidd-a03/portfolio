@@ -43,9 +43,9 @@ export function CommandKey() {
                 e.stopPropagation();
                 setOpen((open) => !open);
             }}>
-                <kbd className="bg-white/5 border border-gray-500/20 backdrop-blur-lg text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded-md py-4 px-1.5 font-mono font-medium opacity-100 select-none">
-                    <span className="hidden md:block text-xl"> <Command /> </span>
-                    <span className="md:hidden text-xl"> <Menu /> </span>
+                <kbd className="bg-white/5 border border-gray-500/20 backdrop-blur-lg text-muted-foreground pointer-events-none inline-flex h-7 items-center gap-1 rounded-md px-2 font-mono font-medium opacity-100 select-none transition-colors hover:bg-white/10">
+                    <span className="hidden md:block text-base"> <Command className="w-3.5 h-3.5" /> </span>
+                    <span className="md:hidden text-base"> <Menu className="w-3.5 h-3.5" /> </span>
                 </kbd>
             </p>
             <CommandDialog
