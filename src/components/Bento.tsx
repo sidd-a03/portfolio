@@ -30,32 +30,32 @@ const features = [
           </GradientText>
         </div>
 
-    <div className="w-full max-w-4xl px-4">
-      <Marquee className="mb-4 [--duration:40s]" pauseOnHover>
-        {row1.map((icon) => (
-          <div key={icon.title} className="mx-0.5">
-            <TechStackCard icon={icon} />
-          </div>
-        ))}
-      </Marquee>
+        <div className="w-full max-w-4xl px-4">
+          <Marquee className="mb-4 [--duration:40s]" pauseOnHover>
+            {row1.map((icon) => (
+              <div key={icon.title} className="mx-0.5">
+                <TechStackCard icon={icon} />
+              </div>
+            ))}
+          </Marquee>
 
-      <Marquee reverse className="mb-4 [--duration:40s]" pauseOnHover>
-        {row2.map((icon) => (
-          <div key={icon.title} className="mx-0.5">
-            <TechStackCard icon={icon} />
-          </div>
-        ))}
-      </Marquee>
+          <Marquee reverse className="mb-4 [--duration:40s]" pauseOnHover>
+            {row2.map((icon) => (
+              <div key={icon.title} className="mx-0.5">
+                <TechStackCard icon={icon} />
+              </div>
+            ))}
+          </Marquee>
 
-      <Marquee className="[--duration:40s]" pauseOnHover>
-        {row3.map((icon) => (
-          <div key={icon.title} className="mx-0.5">
-            <TechStackCard icon={icon} />
-          </div>
-        ))}
-      </Marquee>
-    </div>
-  </div>
+          <Marquee className="[--duration:40s]" pauseOnHover>
+            {row3.map((icon) => (
+              <div key={icon.title} className="mx-0.5">
+                <TechStackCard icon={icon} />
+              </div>
+            ))}
+          </Marquee>
+        </div>
+      </div>
     ),
   },
   {

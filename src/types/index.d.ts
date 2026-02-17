@@ -11,3 +11,29 @@ export interface FileTypes {
     name: string;
     body: string;
 }
+
+export interface CarouselItem {
+  title: string;
+  imageUrl: string;
+  id: number;
+}
+
+export interface CarouselProps {
+  items?: CarouselItem[];
+  baseWidth?: number;
+  autoplay?: boolean;
+  autoplayDelay?: number;
+  pauseOnHover?: boolean;
+  loop?: boolean;
+  round?: boolean;
+}
+
+interface CarouselItemProps {
+  item: CarouselItem;
+  index: number;
+  itemWidth: number;
+  round: boolean;
+  trackItemOffset: number;
+  x: any;
+  transition: any;
+}

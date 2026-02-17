@@ -1,6 +1,6 @@
 import { FolderKanban, House, User, } from "lucide-react";
 import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
-import { ItemTypes, FileTypes } from "@/types";
+import { ItemTypes, FileTypes, CarouselItem } from "@/types";
 import {
   siHtml5,
   siCss,
@@ -155,4 +155,23 @@ export const row3 = [
   siCplusplus,
   siPython,
   siOpenjdk,
+];
+
+
+export const DEFAULT_ITEMS: CarouselItem[] = [
+  {
+    title: 'Mee',
+    imageUrl: "/assets/images/my_photo.jpg",
+    id: 1,
+  },
+  {
+    title: 'I code',
+    imageUrl: "/assets/images/i_code.jpg",
+    id: 2,
+  },
+  {
+    title: "I watch anime",
+    imageUrl: "/assets/images/one_piece.jpg",
+    id: 3,
+  }
 ];
