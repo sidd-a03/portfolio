@@ -30,6 +30,7 @@ import {
   siCplusplus,
   siPython,
   siOpenjdk,
+  siPrisma
 } from "simple-icons";
 
 
@@ -134,6 +135,7 @@ export const row2 = [
   siExpress,
   siMongodb,
   siPostgresql,
+  siPrisma,
   siJsonwebtokens, 
   siSocketdotio,     // websocket fallback
   siPostman,         // api fallback
