@@ -8,8 +8,6 @@ import { AnimatedNotificationList } from "./Notification"
 import { Globe } from "./ui/globe"
 import { files, row1, row2, row3 } from "@/constants"
 import TechStackCard from "./TechStackCard"
-import * as si from "simple-icons";
-import TechBadge from "./TechStackCard"
 import GradientText from "./gradient-text/GradientText"
 import { CopyButton } from "./ui/copy-button"
 
@@ -24,7 +22,7 @@ const features = [
             colors={["#f9a8d4", "#d8b4fe", "#818cf8"]}
             animationSpeed={3}
             showBorder={false}
-            className="font-instrument font-light"
+            className="font-instrument font-light text-4xl"
           >
             My Tech Stack
           </GradientText>
