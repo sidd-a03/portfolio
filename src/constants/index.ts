@@ -30,7 +30,12 @@ import {
   siCplusplus,
   siPython,
   siOpenjdk,
-  siPrisma
+  siPrisma,
+  siGo,
+  siRust,
+  siPhp,
+  siRuby,
+  siC
 } from "simple-icons";
 
 
@@ -156,6 +161,20 @@ export const row3 = [
   siPython,
   siOpenjdk,
 ];
+
+
+export const programmingLanguages: Record<string, any> = {
+  "JavaScript": siJavascript,
+  "TypeScript": siTypescript,
+  "Python": siPython,
+  "Java": siOpenjdk,      
+  "C++": siCplusplus,
+  "Go": siGo,
+  "Rust": siRust,
+  "PHP": siPhp,
+  "Ruby": siRuby,
+  "C": siC
+};
 
 
 export const DEFAULT_ITEMS: CarouselItem[] = [
