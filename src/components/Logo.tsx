@@ -19,7 +19,7 @@ interface LogoProps {
 
 export default function Logo({ 
   className = "", 
-  backgroundColor = "#000000",
+  backgroundColor = "oklch(0.145 0 0)",
   width = 14,  // Defaulting to your original 14px size
   height = 14
 }: LogoProps) {
