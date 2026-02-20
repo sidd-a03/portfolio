@@ -7,7 +7,7 @@ import ShinyText from '../shiny-text/Loading';
 
 const features = [
   {
-    className: "col-span-3 lg:col-span-3 lg:row-span-3",
+    className: "col-span-3 row-span-2 lg:col-span-3 lg:row-span-3",
     background: (
       <GithubContribution />
     ),
@@ -59,7 +59,7 @@ const CodeSection = () => {
                 />
             }
           >
-             <BentoGrid className="grid-rows-3 auto-rows-[9rem] lg:grid-cols-4"> 
+             <BentoGrid className="lg:grid-rows-3 auto-rows-[9rem] lg:grid-cols-4"> 
             {features.map((feature, idx) => (
                 <BentoCard key={idx} {...feature} />
             ))}

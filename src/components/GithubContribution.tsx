@@ -7,7 +7,7 @@ import { GitCommit } from 'lucide-react';
 
 export const getContributionGraph = cache(async () => {
   try {
-    const response = await axios.get('https://github-contributions-api.jogruber.de/v4/sidd-a03');
+    const response = await axios.get('https://github-contributions-api.jogruber.de/v4/sidd-a03?y=last');
     return response.data;
   } catch (error) {
     console.log(error);
@@ -61,13 +61,26 @@ export const getLanguage = cache(async () => {
   }
 }) 
 
+export const getCommits = cache(async () => {
+  try {
+    const response = await axios.get('https://github-contributions-api.jogruber.de/v4/sidd-a03');
+    return response.data;
+  } catch (error) {
+    console.log(error);
+    return {
+      contributions: [],
+      total: {}
+    };
+  }
+})
+
 export const GithubContribution = async () => {
 
   const { contributions: contri } = await getContributionGraph();
 
   return (
     <>
-      <div className="absolute top-0 right-0 origin-top-right rounded-bl-xl border-l border-b border-white/10 bg-white/5 p-4 transition-all duration-300 ease-out [mask-image:linear-gradient(to_top,transparent_0%,#000_100%)] group-hover:scale-105">
+      <div className="absolute top-0 right-0 origin-top-right rounded-bl-xl border-l border-b border-white/10 bg-white/5 transition-all duration-300 ease-out [mask-image:linear-gradient(to_top,transparent_0%,#000_100%)] group-hover:scale-105">
         <FaGithub className="hidden md:block text-9xl text-white/5" />
       </div>
       <div className="flex flex-col w-full h-full justify-between opacity-60 transition-all duration-300 ease-out hover:opacity-100 p-8">
@@ -75,7 +88,8 @@ export const GithubContribution = async () => {
           <FaGithub className="h-8 w-8 md:h-10 md:w-10" />
           <span className="text-xl md:text-2xl font-bold">@sidd-a03</span>
         </div>
-        <div className="mt-6 relative w-full flex-grow flex flex-col justify-end">
+        <div className="mt-6 relative w-full flex-grow flex flex-col justify-end overflow-hidden">
+          <div className="overflow-x-auto overflow-y-hidden pb-2 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent flex justify-start md:justify-center">
             <ActivityCalendar
               data={contri}
               colorScheme="dark"
@@ -96,6 +110,7 @@ export const GithubContribution = async () => {
                 ],
               }}
             />
+          </div>
         </div>
       </div>
     </>
@@ -152,7 +167,7 @@ export const GithubLanguage = async () => {
 
 export const GithubCommits = async () => {
 
-  const res = await getContributionGraph();
+  const res = await getCommits();
   const total = res.total;
 
   const totalCommits = Object.values(total as Record<string, number>).reduce((sum, value) => sum + value, 0);
