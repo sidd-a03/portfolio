@@ -1,8 +1,14 @@
+"use client"
+
 import Link from "next/link"
 import Logo from "../Logo"
 import { linkItems } from "@/constants"
+import useActive from "@/stores/useActive"
 
 const Footer = () => {
+  
+  const setActive = useActive((state) => state.setActiveTab);  
+    
   return (
     <div className='font-outfit bg-transparent overflow-hidden w-full'>
     <footer className="bg-background w-screen text-neutral-200 pt-8 lg:pt-12 px-4 sm:px-8 md:px-16 lg:px-28 border-t border-white/10 backdrop-blur-sm relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw]">
@@ -31,9 +37,9 @@ const Footer = () => {
                 <div>
                     <h2 className="font-semibold mb-5 text-gray-800">GENERAL</h2>
                     <ul className="text-sm space-y-2">
-                        <li><Link href="/">Home</Link></li>
-                        <li><Link href="/about">About</Link></li>
-                        <li><Link href="/projects">Projects</Link></li>
+                        <li><Link onClick={() => setActive("Home")} href="/">Home</Link></li>
+                        <li><Link onClick={() => setActive("About")} href="/about">About</Link></li>
+                        <li><Link onClick={() => setActive("Projects")} href="/projects">Projects</Link></li>
                     </ul>
                 </div>
                 <div>

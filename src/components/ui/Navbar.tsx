@@ -1,17 +1,32 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { House, Info, BriefcaseBusinessIcon } from "lucide-react";
+import useActive from "@/stores/useActive";
+import { usePathname } from "next/navigation";
 
 function Navbar() {
-    const [activeTab, setActiveTab] = useState("Home");
+    const activeTab = useActive((state) => state.activeTab)
+    const setActiveTab = useActive((state) => state.setActiveTab)
+    const pathname = usePathname();
+
     const [isMobile, setIsMobile] = useState(false);
     const tabs = [
         { name: "Home", url: "/", icon: <House /> },
         { name: "About", url: "/about", icon: <Info /> },
         { name: "Projects", url: "/projects", icon: <BriefcaseBusinessIcon /> }
     ];
+
+    useEffect(() => {
+        if (pathname === "/") {
+            setActiveTab("Home");
+        } else if (pathname.startsWith("/about")) {
+            setActiveTab("About");
+        } else if (pathname.startsWith("/projects")) {
+            setActiveTab("Projects");
+        }
+    }, [pathname, setActiveTab]);
 
     useEffect(() => {
         const handleResize = () => {
@@ -37,8 +52,6 @@ function Navbar() {
                     return "calc(23% + 2px)";
                 case "Projects":
                     return "calc(22% + 2px)";
-                case "Resume":
-                    return "calc(22% + 2px)";
             }
         } else {
             // Desktop view
@@ -48,8 +61,6 @@ function Navbar() {
                 case "About":
                     return "calc(30% + 2px)";
                 case "Projects":
-                    return "calc(32% + 2px)";
-                case "Resume":
                     return "calc(32% + 2px)";
             }
         }

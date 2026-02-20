@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
     Command,
-    Menu
 } from "lucide-react"
 
 import {
@@ -18,10 +17,13 @@ import {
 import { useRouter } from "next/navigation";
 import { linkItems, pageItems } from "@/constants";
 import Logo from "./Logo";
+import useActive from "@/stores/useActive";
 
 export function CommandKey() {
     const [open, setOpen] = React.useState(false)
     const router = useRouter()
+
+    const setActiveTab = useActive((state) => state.setActiveTab)
 
     React.useEffect(() => {
         const down = (e: KeyboardEvent) => {
@@ -78,6 +80,7 @@ export function CommandKey() {
                                     className="cursor-pointer"
                                     key={page.title}
                                     onSelect={() => {
+                                        setActiveTab(page.title);
                                         router.push(page.url);
                                         setOpen(false);
                                     }}
