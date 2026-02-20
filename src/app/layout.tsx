@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Preloader from "@/components/kokonutui/Preloader";
 import FooterSection from "@/components/layout/FooterSection";
+import { Analytics } from "@vercel/analytics/next"
 
 const outfit = Outfit({
     subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({
       <Header />
       <main className="flex-1">{children}</main>
       <FooterSection />
+      <Analytics />
       </body>
     </html>
   );
