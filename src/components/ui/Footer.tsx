@@ -44,15 +44,15 @@ const Footer = () => {
                 </div>
                 <div>
                     <h2 className="font-semibold mb-5 text-gray-800">GET IN TOUCH</h2>
-                    <div className="text-sm space-y-2">
+                    <div className="text-xs space-y-2">
                         <p>achintasiddhanta0304@gmail.com</p>
                     </div>
                 </div>
             </div>
         </div>
         <div className="w-full mt-12 pt-4 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 pb-8">
-            <p className="text-neutral-500 text-sm">© {new Date().getFullYear()} Achinta Siddhanta</p>
-            <p className='text-sm text-neutral-500'>All rights reserved.</p>
+            <p className="text-neutral-500 text-xs">© {new Date().getFullYear()} Achinta Siddhanta</p>
+            <p className='text-xs text-neutral-500'>All rights reserved.</p>
         </div>
     </footer>
     </div>
