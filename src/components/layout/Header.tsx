@@ -1,7 +1,7 @@
 import Navbar from "@/components/ui/Navbar";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "next/link"
 import { CommandKey } from "@/components/CommandKey";
+import Logo from "../Logo";
 
 export default function Header() {
     return (
@@ -9,7 +9,7 @@ export default function Header() {
             <div className="flex justify-center md:grid md:grid-cols-[auto_1fr_auto] items-center px-6 pt-5">
                         
                 <Link href="/" className="hidden md:block text-white font-semibold text-lg select-none pointer-events-auto">
-                    <Image src="/assets/images/portfolio_logo.png" alt={"Logo"} width={50} height={50} />
+                    <Logo height={26} width={26} />
                 </Link>
 
                 <div className="hidden md:block justify-center pointer-events-auto">

@@ -3,6 +3,7 @@ import { Outfit, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Preloader from "@/components/kokonutui/Preloader";
+import Footer from "@/components/layout/Footer";
 
 const outfit = Outfit({
     subsets: ["latin"],
@@ -34,6 +35,7 @@ export default function RootLayout({
       <Preloader />
       <Header />
       <main className="flex-1">{children}</main>
+      <Footer />
       </body>
     </html>
   );
