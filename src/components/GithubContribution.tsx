@@ -128,8 +128,6 @@ export const GithubLanguage = async () => {
 
   const langIcon = programmingLanguages[topLanguage];
 
-  console.log(langIcon.hex);
-
   if (!langIcon) return null;
 
   return (

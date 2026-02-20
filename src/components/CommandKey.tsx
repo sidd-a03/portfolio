@@ -43,8 +43,14 @@ export function CommandKey() {
                 e.stopPropagation();
                 setOpen((open) => !open);
             }}>
-                <kbd className="bg-white/5 border border-gray-500/20 backdrop-blur-lg text-muted-foreground pointer-events-none inline-flex h-7 items-center gap-1 rounded-md px-2 font-mono font-medium opacity-100 select-none transition-colors hover:bg-white/10">
+                <kbd className="bg-white/5 border border-gray-500/20 backdrop-blur-lg text-muted-foreground pointer-events-none inline-flex h-7 items-center gap-1 rounded-full md:rounded-md max-sm:py-4 md:px-2 font-mono font-medium opacity-100 select-none transition-colors hover:bg-white/10">
                     <span className="hidden md:block text-base"> <Command className="w-3.5 h-3.5" /> </span>
+                    <span className="md:hidden flex justify-center items-center gap-10 text-lg px-4"> 
+                        {/* <img src={""} alt="logo" className="w-3.5 h-3.5"/> */}
+                        <span className="font-outfit font-medium text-white">
+                            achinta
+                        </span>
+                    </span>
                 </kbd>
             </p>
             <CommandDialog

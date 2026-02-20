@@ -14,21 +14,21 @@ const features = [
   },
 
   {
-    className: "col-span-1 lg:col-span-1 lg:row-span-1",
+    className: "hidden lg:flex col-span-1 lg:col-span-1 lg:row-span-1",
     background: (
       <GithubRepos />
     ),
   },
 
   {
-    className: "col-span-1 lg:col-span-1 lg:row-span-1",
+    className: "hidden lg:flex col-span-1 lg:col-span-1 lg:row-span-1",
     background: (
       <GithubLanguage />
     ),
   },
 
   {
-    className: "col-span-1 lg:col-span-1 lg:row-span-1",
+    className: "hidden lg:flex col-span-1 lg:col-span-1 lg:row-span-1",
     background: (
       <GithubCommits />
     ),
