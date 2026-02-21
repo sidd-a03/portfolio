@@ -1,82 +1,13 @@
 import { ActivityCalendar } from 'react-activity-calendar'
-import axios from 'axios'
-import { cache } from 'react';
 import { FaGithub } from 'react-icons/fa6';
 import { programmingLanguages } from '@/constants';
 import { GitCommit } from 'lucide-react';
+import { getGithubContribution, getGithubResponse } from '@/lib/github';
 
-export const getContributionGraph = cache(async () => {
-  try {
-    const response = await axios.get('https://github-contributions-api.jogruber.de/v4/sidd-a03?y=last');
-    return response.data;
-  } catch (error) {
-    console.log(error);
-    return {
-      contributions: [],
-      total: {}
-    };
-  }  
-})
-
-export const getTotalRepo = cache(async () => {
-  try {
-    const response = await axios.get( "https://api.github.com/user/repos?visibility=all&affiliation=owner&per_page=100", {
-      headers: {
-        "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`,
-        "Accept": "application/vnd.github+json",
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
-    })
-    const totalCount = response.data.length;
-    return totalCount;
-  } catch (error) {
-    console.log(error);
-    return 0;
-  }
-})
-
-export const getLanguage = cache(async () => {
-  try {
-    const response = await axios.get( "https://api.github.com/user/repos?visibility=all&affiliation=owner&per_page=100", {
-      headers: {
-        "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`,
-        "Accept": "application/vnd.github+json",
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
-    })
-    const repos = response.data;
-    const languages = new Map<string, number>();
-
-    repos.forEach((repo: any) => {
-      if (repo.language) {
-        languages.set(repo.language, (languages.get(repo.language) || 0) + 1)
-      }
-    });
-    
-    return languages;
-
-  } catch (error) {
-    console.log(error);
-    return new Map<string, number>();
-  }
-}) 
-
-export const getCommits = cache(async () => {
-  try {
-    const response = await axios.get('https://github-contributions-api.jogruber.de/v4/sidd-a03');
-    return response.data;
-  } catch (error) {
-    console.log(error);
-    return {
-      contributions: [],
-      total: {}
-    };
-  }
-})
 
 export const GithubContribution = async () => {
 
-  const { contributions: contri } = await getContributionGraph();
+  const { graph: contri } = await getGithubContribution();
 
   return (
     <>
@@ -118,7 +49,7 @@ export const GithubContribution = async () => {
 }
 
 export const GithubRepos = async () => {
-  const totalRepo = await getTotalRepo();
+  const { totalCount: totalRepo } = await getGithubResponse();
   return (
     <div className="absolute inset-0 flex flex-col justify-center px-8 transition-all duration-300 hover:bg-white/5 group">
         <div className="flex items-center gap-2 text-neutral-400 mb-1">
@@ -133,7 +64,7 @@ export const GithubRepos = async () => {
 }
 
 export const GithubLanguage = async () => {
-  const languages = await getLanguage();
+  const { languages } = await getGithubResponse();
 
   const sorted = [...languages.entries()].sort((a, b) => b[1] - a[1])
 
@@ -167,8 +98,7 @@ export const GithubLanguage = async () => {
 
 export const GithubCommits = async () => {
 
-  const res = await getCommits();
-  const total = res.total;
+  const { commits: total } = await getGithubContribution();
 
   const totalCommits = Object.values(total as Record<string, number>).reduce((sum, value) => sum + value, 0);
 
