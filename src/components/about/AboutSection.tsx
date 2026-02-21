@@ -18,7 +18,7 @@ const AboutSection = () => {
                 squaresClassName="hover:fill-zinc-500/10"
             />
             
-            <div className="z-10 flex w-full flex-col items-start justify-center p-10 md:w-1/2 md:p-20">
+            <div className="z-10 max-sm:mt-10 flex w-full flex-col items-start justify-center p-10 md:w-1/2 md:p-20">
                 <span className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">More About Me</span>
                 <h1 className="mb-8 font-instrument font-light text-5xl font-bold leading-tight tracking-tight md:text-7xl">
                     I&apos;m Achinta, an
