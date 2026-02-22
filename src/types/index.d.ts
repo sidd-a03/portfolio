@@ -37,3 +37,10 @@ interface CarouselItemProps {
   x: any;
   transition: any;
 }
+
+type SpotifyTrack = {
+  name: string;
+  artist: string;
+  image: string;
+  duration: number;
+};
