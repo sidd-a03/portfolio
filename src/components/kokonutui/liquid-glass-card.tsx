@@ -366,11 +366,11 @@ export function NotificationCenter() {
             dangerouslySetInnerHTML={{ __html: siSpotify.svg }}
         />
         <p className="font-outfit font-medium text-sm text-zinc-600 dark:text-zinc-400">
-          NOW PLAYING
+          LAST PLAYED
         </p>
       </div>
       <div className="flex h-full flex-col justify-center relative z-10 w-full">
-        <LiquidGlassCard className="gap-3.5 rounded-3xl border border-zinc-200/60 bg-gradient-to-br from-zinc-50 to-zinc-100 p-4 shadow-xl dark:border-zinc-700/60 dark:from-zinc-900 dark:to-black">
+        <LiquidGlassCard className="w-[280px] sm:w-[320px] max-w-full gap-3.5 rounded-3xl border border-zinc-200/60 bg-gradient-to-br from-zinc-50 to-zinc-100 p-4 shadow-xl dark:border-zinc-700/60 dark:from-zinc-900 dark:to-black mx-auto">
         <div className="flex items-center gap-3">
           <div className="relative mr-2 mb-4 h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-pink-400 via-pink-300 to-rose-200 shadow-lg ring-1 ring-black/5 dark:shadow-xl">
             {track?.image && (
