@@ -30,6 +30,10 @@ function Navbar() {
             setActiveTab("About");
         } else if (pathname.startsWith("/projects")) {
             setActiveTab("Projects");
+        } else if (pathname.startsWith("/links")) {
+            setActiveTab("More");
+        } else if (pathname.startsWith("/guestbook")) {
+            setActiveTab("More");
         }
     }, [pathname, setActiveTab]);
 

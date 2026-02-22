@@ -1,5 +1,4 @@
 import { ArrowRight, X } from "lucide-react"
-import { HoverBorderGradient } from "./ui/hover-border-gradient"
 import {
   Drawer,
   DrawerClose,
@@ -15,18 +14,11 @@ import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
 import { linkItems } from "@/constants";
 import Link from "next/link";
 
-const LetsConnectButton = () => {
+const LetsConnectButton = ({ children }: { children: React.ReactNode }) => {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <HoverBorderGradient
-          containerClassName="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300"
-          as="button"
-          className="dark:bg-black bg-white text-black dark:text-white flex items-center space-x-2 text-lg"
-        >
-          <span>Let&apos;s connect</span>
-          <ArrowRight className="size-5" />
-        </HoverBorderGradient>
+        {children}
       </DrawerTrigger>
       <DrawerContent className="max-w-xl mx-auto border border-gray-500/20">
         <DrawerHeader className="text-left px-6">

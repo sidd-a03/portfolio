@@ -49,7 +49,7 @@ const AboutSection = () => {
                     round={false}
                 />
             </div>
-        </div>
+    </div>
   )
 }
 

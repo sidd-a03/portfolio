@@ -1,5 +1,5 @@
 import { Book, FolderKanban, House, LinkIcon, User, } from "lucide-react";
-import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
+import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub, FaBluesky } from "react-icons/fa6";
 import { ItemTypes, FileTypes, CarouselItem } from "@/types";
 import {
   siHtml5,
@@ -49,7 +49,7 @@ export const linkItems: ItemTypes[] = [
     {
         icon: FaLinkedin,
         title: "Linkedin",
-        url: "https://www.linkedin.com/in/achinta-siddhanta/"
+        url: "https://www.linkedin.com/in/achinta-siddhanta"
     },
     {
         icon: FaXTwitter,
@@ -59,7 +59,17 @@ export const linkItems: ItemTypes[] = [
     {
         icon: FaInstagram,
         title: "Instagram",
-        url: "https://www.instagram.com/sidd.a03/"
+        url: "https://www.instagram.com/sidd.a03"
+    },
+    {
+      icon: FaBluesky,
+      title: "Bluesky",
+      url: "https://bsky.app/profile/sidd03.bsky.social"
+    },
+    {
+      icon: Book,
+      title: "Guest Book",
+      url: "/guestbook"
     }
 ]
 
