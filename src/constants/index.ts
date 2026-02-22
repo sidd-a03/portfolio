@@ -1,4 +1,4 @@
-import { FolderKanban, House, User, } from "lucide-react";
+import { Book, FolderKanban, House, LinkIcon, User, } from "lucide-react";
 import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
 import { ItemTypes, FileTypes, CarouselItem } from "@/types";
 import {
@@ -78,6 +78,16 @@ export const pageItems: ItemTypes[] = [
         icon: FolderKanban,
         title: "Projects",
         url: "/projects"
+    },
+    { 
+      icon: LinkIcon, 
+      title: "Links", 
+      url: "/links" 
+    },
+    { 
+      icon: Book,
+      title: "Guest Book",  
+      url: "/guestbook" 
     }
 ]
 

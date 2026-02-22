@@ -1,5 +1,3 @@
-"use client"
-
 import { BookOpenText } from 'lucide-react';
 
 const GuestbookCard = () => {
@@ -19,7 +17,7 @@ const GuestbookCard = () => {
                     <p className="text-zinc-400 text-sm text-center font-outfit">
                         Leave a trace of your visit.
                     </p>
-                    <button className="bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full max-w-[200px] border border-zinc-700">
+                    <button className="bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full max-w-[200px] border border-zinc-700 cursor-pointer">
                         Sign Guestbook
                     </button>
                     <div className="flex -space-x-3 mt-1">

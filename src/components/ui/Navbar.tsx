@@ -2,9 +2,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { House, Info, BriefcaseBusinessIcon } from "lucide-react";
 import useActive from "@/stores/useActive";
 import { usePathname } from "next/navigation";
+import { ChevronDown, Link as LinkIcon, Book, CreditCard } from "lucide-react";
 
 function Navbar() {
     const activeTab = useActive((state) => state.activeTab)
@@ -13,9 +13,14 @@ function Navbar() {
 
     const [isMobile, setIsMobile] = useState(false);
     const tabs = [
-        { name: "Home", url: "/", icon: <House /> },
-        { name: "About", url: "/about", icon: <Info /> },
-        { name: "Projects", url: "/projects", icon: <BriefcaseBusinessIcon /> }
+        { name: "Home", url: "/" },
+        { name: "About", url: "/about" },
+        { name: "Projects", url: "/projects" }
+    ];
+
+    const moreItems = [
+        { name: "Links", desc: "All my links are here", icon: <LinkIcon className="w-5 h-5 text-gray-400" />, url: "/links" },
+        { name: "Guest Book", desc: "A peek into my digital...", icon: <Book className="w-5 h-5 text-gray-400" />, url: "/guestbook" }
     ];
 
     useEffect(() => {
@@ -88,8 +93,7 @@ function Navbar() {
                                     : "transparent",
                         }}
                     >
-                        <span className="hidden md:inline">{tab.name}</span>
-                        <span className="md:hidden">{tab.icon}</span>
+                        <span className="font-outfit hidden md:inline">{tab.name}</span>
                         {activeTab === tab.name && (
                             <motion.div
                                 layoutId="lamp"
@@ -111,6 +115,61 @@ function Navbar() {
                         )}
                     </Link>
                 ))}
+
+                <div className="relative group">
+                    <button className={`bg-white/5 relative cursor-pointer text-sm font-medium text-white px-4 md:px-6 py-2 rounded-full flex items-center gap-1 transition-colors ${activeTab === 'More' ? "bg-zinc-500" : ''}`}
+                    style={{
+                            backdropFilter: "blur(10px)",
+                            backgroundColor:
+                                activeTab === 'More'
+                                    ? "rgba(255, 255, 255, 0.2)"
+                                    : "transparent",
+                        }}
+                    >
+                        <span 
+                        className="font-outfit">
+                            More
+                        </span>
+                        <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:-rotate-180" />
+                        {activeTab === 'More' && (
+                            <motion.div
+                                layoutId="lamp"
+                                className="absolute left-1/2 transform -translate-x-1/2 -top-2 w-8 h-1 bg-white rounded-t-md"
+                                initial={false}
+                                transition={{
+                                    type: "spring",
+                                    stiffness: 300,
+                                    damping: 30,
+                                }}
+                                style={{ left: getLeftPosition('More') }}
+                            >
+                                {/* Lamp elements */}
+                                <motion.div className="absolute w-10 h-12 bg-white rounded-full blur shadow-lg opacity-10 -top-3" />
+                                <motion.div className="absolute w-12 h-12 bg-white rounded-full blur shadow-lg opacity-20 -top-3 -left-1" />
+                                <motion.div className="absolute w-8 h-8 bg-white rounded-full blur shadow-lg opacity-10 -top-2" />
+                                <motion.div className="absolute w-6 h-6 bg-white rounded-full blur shadow-lg opacity-10 -top-1" />
+                            </motion.div>
+                        )}
+                    </button>
+                    
+                    <div className="absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+0.5rem)] sm:bottom-auto sm:top-[calc(100%+0.5rem)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 origin-bottom sm:origin-top scale-95 group-hover:scale-100 font-outfit">
+                        <div className="bg-[#121212] backdrop-blur-xl border border-white/10 rounded-2xl p-2 w-[280px] flex flex-col gap-1 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+                            {moreItems.map(item => (
+                                <Link
+                                onClick={() => setActiveTab("More")}
+                                href={item.url} key={item.name} className="flex items-center gap-4 p-3 rounded-xl hover:bg-white/10 transition-colors">
+                                    <div className="p-2 bg-white/5 rounded-lg border border-white/10 text-white">
+                                        {item.icon}
+                                    </div>
+                                    <div className="text-left">
+                                        <p className="text-white text-sm font-medium mb-0.5">{item.name}</p>
+                                        <p className="text-gray-400 text-xs">{item.desc}</p>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );
