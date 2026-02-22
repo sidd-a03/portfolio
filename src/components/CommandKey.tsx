@@ -94,7 +94,7 @@ export function CommandKey() {
                     </CommandGroup>
                     <CommandSeparator />
                     <CommandGroup heading="Connect">
-                        {linkItems.map((link) => {
+                        {linkItems.filter(item => item.title !== "Guest Book" && item.title !== "Bluesky").map((link) => {
                             const Icon = link.icon;
 
                             return (

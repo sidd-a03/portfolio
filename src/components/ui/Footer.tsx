@@ -23,7 +23,7 @@ const Footer = () => {
                 </p>
                 <div className="flex gap-5 md:gap-6 order-1 md:order-2">
 
-                    {linkItems.map(item => {
+                    {linkItems.filter(item => item.title !== "Guest Book" && item.title !== "Bluesky").map(item => {
                         const Icon = item.icon;
                         return (
                             <Link key={item.title} href={item.url} className="text-neutral-500 hover:text-white transition-colors duration-200">
