@@ -174,7 +174,7 @@ function Card({ item, dimmed, canDelete, onHoverStart, onHoverEnd }: CardProps) 
           <div
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full overflow-hidden"
             style={{
-              background: `${item.color}18`,
+              backgroundImage: `${item.color}18`,
               boxShadow: `inset 0 0 0 1px ${item.color}30`,
             }}
           >
