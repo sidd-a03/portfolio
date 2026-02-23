@@ -264,7 +264,7 @@ export default function SpotlightCards({
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden rounded-2xl px-16 pt-6 pb-10",
+        "relative w-full overflow-hidden rounded-2xl px-4 sm:px-8 md:px-16 pt-6 pb-10",
         "bg-background/70",
         className
       )}
@@ -288,7 +288,7 @@ export default function SpotlightCards({
       </div>
 
       {/* Card grid */}
-      <div className="relative grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         {posts.map((post) => {
 
           const isAuthor = currentUser?.id === post.userId;
