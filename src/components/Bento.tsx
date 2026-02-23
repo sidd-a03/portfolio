@@ -96,17 +96,47 @@ const features = [
   },
   {
     className: "col-span-3 lg:col-span-1",
-        background: (
-        <div className="flex flex-col items-center justify-center h-full w-full gap-4 p-4 text-center">
-            <h2 className="font-instrument font-light text-2xl md:text-3xl">Let&apos;s Work Together</h2>
-            <CopyButton
-                content="achintasiddhanta0304@gmail.com"
-                initialText="Copy my email"
-                copiedText="Copied!"
-                variant="outline"
-                className="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300 text-sm md:text-base px-6 py-2 border-white/10 bg-white/5 backdrop-blur-sm"
-            />
+    background: (
+      <div className="relative flex flex-col items-center justify-center h-full w-full gap-5 p-6 text-center overflow-hidden group rounded-3xl">
+    
+        <div className="absolute inset-0 pointer-events-none opacity-30 transition-opacity duration-500 group-hover:opacity-60"
+          style={{
+            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)',
+            backgroundSize: '16px 16px',
+            maskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)'
+          }}
+        />
+
+        <div className="z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mt-2">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          </span>
+          <span className="text-[11px] font-medium text-zinc-300 uppercase tracking-wider">
+            Available for work
+          </span>
         </div>
+
+        <div className="z-10 flex flex-col items-center justify-center gap-1 mt-1 mb-2">
+          <h2 className="font-instrument text-3xl md:text-4xl text-white tracking-tight">
+            Let&apos;s Work
+          </h2>
+          <h2 className="font-instrument font-light italic text-2xl md:text-3xl text-white/60">
+            Together.
+          </h2>
+        </div>
+
+        <div className="z-10">
+          <CopyButton
+            content="achintasiddhanta0304@gmail.com"
+            initialText="Copy my email"
+            copiedText="Copied!"
+            variant="outline"
+            className="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 text-sm md:text-base px-6 py-2.5 border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:text-white"
+          />
+        </div>
+      </div>
     )
   },
   {
