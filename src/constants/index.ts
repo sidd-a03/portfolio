@@ -1,4 +1,4 @@
-import { Book, FolderKanban, House, LinkIcon, User, } from "lucide-react";
+import { Book, Code2, Database, FolderKanban, House, Layout, LinkIcon, User, } from "lucide-react";
 import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub, FaBluesky } from "react-icons/fa6";
 import { ItemTypes, FileTypes, CarouselItem } from "@/types";
 import {
@@ -35,7 +35,17 @@ import {
   siRust,
   siPhp,
   siRuby,
-  siC
+  siC,
+  siTensorflow,
+  siStorybook,
+  siTailwindcss,
+  siExpo,
+  siFramer,
+  siShadcnui,
+  siVercel,
+  siAppwrite,
+  siTqdm,
+  siZod
 } from "simple-icons";
 
 
@@ -214,3 +224,23 @@ export const DEFAULT_ITEMS: CarouselItem[] = [
     id: 3,
   }
 ];
+
+export const projects = [
+    {
+      id: 1,
+      title: "My Portfolio",
+      description: "A serverless, full-stack portfolio built with Next.js and Prisma. Features a sleek, interactive Bento grid UI and a live database-driven guestbook.",
+      videoUrl: "/assets/videos/my_portfolio.mp4",
+      tags: [siNextdotjs, siTailwindcss, siReact, siTypescript, siShadcnui, siPrisma, siPostgresql, siVercel, siZod],
+      liveUrl: "https://sidd-a03.vercel.app"
+    },
+    {
+      id: 2,
+      title: "A Movie App",
+      description: "A real-time movie tracking app built with React. Fetches live data from the TMDB API and uses Appwrite for seamless backend services and user management.",
+      imageUrl: "/assets/images/react-movie-app.png",
+      githubUrl: "https://github.com/sidd-a03/react-movie-app",
+      tags: [siReact, siTailwindcss, siJavascript, siVite, siAppwrite],
+      liveUrl: "https://sidd-a03-movie.vercel.app"
+    },
+  ];

@@ -1,5 +1,6 @@
 import { LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
+import { SimpleIcon } from "simple-icons";
 
 export interface ItemTypes {
     icon: LucideIcon | IconType;
@@ -60,3 +61,14 @@ export interface Post {
     userId: string;
     user: { name: string; image: string | null; role: string };
 };
+
+export interface Project {
+    id: number;
+    title: string;
+    description: string;
+    imageUrl?: string;
+    videoUrl?: string;
+    tags: SimpleIcon[];
+    githubUrl?: string;
+    liveUrl: string;
+}
