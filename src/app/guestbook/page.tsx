@@ -1,8 +1,44 @@
-import React from 'react'
+import SpotlightCards from '@/components/kokonutui/spotlight-cards'
+import MessageCard from '@/components/MessageCard'
+import { AuroraText } from '@/components/ui/aurora-text'
+import { InteractiveGridPattern } from '@/components/ui/interactive-grid-pattern'
+import { cn } from '@/lib/utils'
 
 const GuestBook = () => {
   return (
-    <div>GuestBook</div>
+    <div className="relative flex min-h-screen w-full flex-col overflow-hidden bg-background">
+        <InteractiveGridPattern
+          className={cn(
+            "[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]"
+          )}
+          width={20}
+          height={20}
+          squares={[100, 100]}
+          squaresClassName="hover:fill-zinc-500/10"
+        />
+
+        <div className="z-10 flex w-full flex-col items-center justify-center pt-32 pb-16 px-6">
+          <span className="mb-4 text-sm font-medium tracking-[0.2em] text-muted-foreground">
+            POST /guestbook
+          </span>
+          <h1 className="mb-8 font-instrument font-light text-5xl font-bold leading-tight tracking-tight md:text-7xl text-center">
+            git commit -m
+            <span className="bg-gradient-to-r from-red-400 to-orange-500 bg-clip-text text-transparent">
+              {" "}
+              <AuroraText>"visited"</AuroraText>{" "}
+            </span>
+          </h1>
+        </div>
+
+        <div className='px-8 md:px-14'>
+          <div className="z-10 flex w-full justify-center px-6 pb-24 relative">
+            <div className="w-full max-w-md">
+              <MessageCard />
+            </div>
+          </div>
+          <SpotlightCards />
+        </div>
+    </div>
   )
 }
 

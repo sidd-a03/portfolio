@@ -1,6 +1,7 @@
 import { BookOpenText } from 'lucide-react';
+import Link from 'next/link';
 
-const GuestbookCard = () => {
+const GuestbookCard = ({ title }: { title: string }) => {
     return (
         <div className="flex w-full h-full flex-col p-4 lg:p-2">
             <div className="flex items-center justify-between mb-6 shrink-0">
@@ -17,9 +18,9 @@ const GuestbookCard = () => {
                     <p className="text-zinc-400 text-sm text-center font-outfit">
                         Leave a trace of your visit.
                     </p>
-                    <button className="bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full max-w-[200px] border border-zinc-700 cursor-pointer">
-                        Sign Guestbook
-                    </button>
+                    <Link href="/guestbook" className="bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full max-w-[200px] border border-zinc-700 cursor-pointer">
+                        {title}
+                    </Link>
                     <div className="flex -space-x-3 mt-1">
                         <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 border-2 border-[#121212] flex items-center justify-center text-[10px] text-white font-bold">JD</div>
                         <div className="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 border-2 border-[#121212] flex items-center justify-center text-[10px] text-white font-bold">AS</div>

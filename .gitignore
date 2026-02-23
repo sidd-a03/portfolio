@@ -44,3 +44,4 @@ next-env.d.ts
 .idea
 
 *:Zone.Identifier
+/src/generated/prisma

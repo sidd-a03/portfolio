@@ -15,13 +15,26 @@ const greetings = [
 const PreLoader = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isLoaderVisible, setIsLoaderVisible] = useState(true);
+    const [shouldAnimate, setShouldAnimate] = useState(true);
 
     useEffect(() => {
+        // Check if preloader has already been shown in this session
+        const hasSeenPreloader = sessionStorage.getItem("hasSeenPreloader");
+        
+        if (hasSeenPreloader) {
+            setShouldAnimate(false);
+            setIsLoaderVisible(false);
+            return;
+        }
+
         const interval = setInterval(() => {
             setCurrentIndex((prevIndex) => {
                 if (prevIndex >= greetings.length - 1) {
                     clearInterval(interval);
-                    setTimeout(() => setIsLoaderVisible(false), 500);
+                    setTimeout(() => {
+                        setIsLoaderVisible(false);
+                        sessionStorage.setItem("hasSeenPreloader", "true");
+                    }, 500);
                     return prevIndex;
                 }
                 return prevIndex + 1;
@@ -30,6 +43,8 @@ const PreLoader = () => {
 
         return () => clearInterval(interval);
     }, []);
+
+    if (!shouldAnimate) return null;
 
     return (
         <AnimatePresence mode="wait">

@@ -31,7 +31,7 @@ const AboutSection = () => {
                 </p>
                 <div className="mt-8 flex gap-4 text-muted-foreground">
                     <div className="flex gap-6">
-                        {linkItems.map(item => (
+                        {linkItems.filter(item => item.title !== "Bluesky" && item.title !== "Guest Book").map(item => (
                         <Link key={item.title} href={item.url} target="_blank" rel="noopener noreferrer" className="text-zinc-400 transition-colors hover:text-white">
                             <item.icon className="h-5 w-5" />
                         </Link>
