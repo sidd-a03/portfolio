@@ -2,9 +2,34 @@ import SpotlightCards from '@/components/kokonutui/spotlight-cards'
 import MessageCard from '@/components/MessageCard'
 import { AuroraText } from '@/components/ui/aurora-text'
 import { InteractiveGridPattern } from '@/components/ui/interactive-grid-pattern'
+import { auth } from '@/lib/auth'
+import { prisma } from '@/lib/prisma'
 import { cn } from '@/lib/utils'
+import { headers } from 'next/headers'
 
-const GuestBook = () => {
+const GuestBook = async () => {
+
+  const session = await auth.api.getSession({
+    headers: await headers()
+  })
+
+  const currentUser = session?.user || null;
+
+  const posts = await prisma.post.findMany({
+    take: 12,
+    orderBy: {
+      createdAt: "desc"
+    },
+    include: {
+      user: {
+        select: {
+          name: true,
+          image: true,
+          role: true
+        }
+      }
+    }
+  });
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-hidden bg-background">
         <InteractiveGridPattern
@@ -36,7 +61,7 @@ const GuestBook = () => {
               <MessageCard />
             </div>
           </div>
-          <SpotlightCards />
+          <SpotlightCards posts={posts} currentUser={currentUser} />
         </div>
     </div>
   )

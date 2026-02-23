@@ -44,3 +44,19 @@ type SpotifyTrack = {
   image: string;
   duration: number;
 };
+
+export interface SpotlightItem {
+  id: string;
+  imageUrl: string
+  name: string;
+  message: string;
+  color: string;
+}
+
+export interface Post {
+    id: string;
+    content: string;
+    updatedAt: Date;
+    userId: string;
+    user: { name: string; image: string | null; role: string };
+};

@@ -10,11 +10,14 @@
  * @github https://github.com/kokonut-labs/kokonutui
  */
 
-import type { LucideIcon } from "lucide-react";
-import { Cloud, Code, Cpu, Globe, Lock, Zap } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Post, SpotlightItem } from "@/types";
+import Image from "next/image";
+import { deleteMessage, getMessage } from "@/actions/guestbook";
+import { Loader2, Trash2 } from "lucide-react";
+import { useInView } from "react-intersection-observer"
 
 // ─── Constants ──────────────────────────────────────────────────────────────────
 
@@ -24,56 +27,27 @@ const GLOW_SPRING = { stiffness: 180, damping: 22 } as const;
 
 // ─── Data ────────────────────────────────────────────────────────────────────────
 
-export interface SpotlightItem {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  color: string;
-}
+
+const colors = [
+  "#f59e0b",
+  "#60a5fa",
+  "#34d399",
+  "#a78bfa",
+  "#f59e0b",
+  "#60a5fa",
+  "#34d399",
+  "#a78bfa",
+]
 
 const DEFAULT_ITEMS: SpotlightItem[] = [
   {
-    icon: Zap,
-    title: "Instant",
-    description:
+    id: "1",
+    imageUrl: "",
+    name: "Achinta",
+    message:
       "Sub-100ms latency on every request, globally distributed across every region.",
-    color: "#f59e0b",
-  },
-  {
-    icon: Lock,
-    title: "Secure",
-    description:
-      "Zero-trust by default. SOC 2 certified with end-to-end encryption throughout.",
-    color: "#60a5fa",
-  },
-  {
-    icon: Globe,
-    title: "Global",
-    description:
-      "Edge-deployed to 300+ locations. Your users always hit a nearby server.",
-    color: "#34d399",
-  },
-  {
-    icon: Code,
-    title: "Developer first",
-    description:
-      "Type-safe SDKs in five languages, a complete REST API, and honest docs.",
-    color: "#a78bfa",
-  },
-  {
-    icon: Cpu,
-    title: "Scalable",
-    description:
-      "From side project to Series B without touching your infrastructure config.",
-    color: "#38bdf8",
-  },
-  {
-    icon: Cloud,
-    title: "Serverless",
-    description:
-      "No servers to provision, patch, or babysit. Just deploy and move on.",
-    color: "#f472b6",
-  },
+    color: colors[Math.floor(Math.random() * colors.length)],
+  }
 ];
 
 // ─── Card ────────────────────────────────────────────────────────────────────────
@@ -81,13 +55,14 @@ const DEFAULT_ITEMS: SpotlightItem[] = [
 interface CardProps {
   item: SpotlightItem;
   dimmed: boolean;
+  canDelete: boolean
   onHoverStart: () => void;
   onHoverEnd: () => void;
 }
 
-function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
-  const Icon = item.icon;
+function Card({ item, dimmed, canDelete, onHoverStart, onHoverEnd }: CardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const normX = useMotionValue(0.5);
   const normY = useMotionValue(0.5);
@@ -121,6 +96,16 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
     onHoverEnd();
   };
 
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsDeleting(true);
+    const result = await deleteMessage(item.id);
+    if (result?.error) {
+      alert(result.error);
+      setIsDeleting(false);
+    }
+  }
+
   return (
     <motion.div
       animate={{
@@ -132,9 +117,10 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
         // Light
         "border-zinc-200 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
         // Dark
-        "dark:border-white/6 dark:bg-white/3 dark:shadow-none",
-        "transition-[border-color] duration-300",
-        "hover:border-zinc-300 dark:hover:border-white/14"
+        "dark:border-white/10 dark:bg-zinc-900/80 dark:shadow-none",
+        "transition-all duration-300",
+        "hover:border-zinc-300 dark:hover:border-white/20 dark:hover:bg-zinc-900",
+        isDeleting && "pointer-events-none"
       )}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -147,12 +133,21 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
       }}
       transition={{ duration: 0.18, ease: "easeOut" }}
     >
+      {canDelete && (
+        <button
+          onClick={handleDelete}
+          disabled={isDeleting}
+          className="absolute top-2 right-2 z-10 rounded-full bg-white p-1 text-zinc-900 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition duration-300 hover:bg-zinc-100 dark:bg-white/3 dark:text-white dark:hover:bg-white/14"
+        >
+          <Trash2 className="h-4 w-4" />
+        </button>
+      )}
       {/* Static accent tint — always visible */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-2xl"
         style={{
-          background: `radial-gradient(ellipse at 20% 20%, ${item.color}14, transparent 65%)`,
+          backgroundImage: `radial-gradient(ellipse at 20% 20%, ${item.color}14, transparent 65%)`,
         }}
       />
 
@@ -162,7 +157,7 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
         className="pointer-events-none absolute inset-0 rounded-2xl"
         style={{
           opacity: glowOpacity,
-          background: `radial-gradient(ellipse at 20% 20%, ${item.color}2e, transparent 65%)`,
+          backgroundImage: `radial-gradient(ellipse at 20% 20%, ${item.color}2e, transparent 65%)`,
         }}
       />
 
@@ -172,24 +167,33 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
         className="pointer-events-none absolute inset-y-0 left-0 w-[55%] -translate-x-full -skew-x-12 bg-linear-to-r from-transparent via-white/4.5 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[280%]"
       />
 
-      {/* Icon badge */}
-      <div
-        className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl"
-        style={{
-          background: `${item.color}18`,
-          boxShadow: `inset 0 0 0 1px ${item.color}30`,
-        }}
-      >
-        <Icon size={17} strokeWidth={1.9} style={{ color: item.color }} />
-      </div>
+      {/* Content */}
+      <div className="relative z-10 flex flex-col gap-3">
+        <div className="flex items-center gap-3">
+          {/* Icon badge */}
+          <div
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full overflow-hidden"
+            style={{
+              background: `${item.color}18`,
+              boxShadow: `inset 0 0 0 1px ${item.color}30`,
+            }}
+          >
+            {item.imageUrl ? (
+                <Image src={item.imageUrl} alt={item.name} width={40} height={40} className="rounded-full object-cover" />
+            ) : (
+                <span className="text-sm font-bold" style={{ color: item.color }}>
+                    {item.name.charAt(0)}
+                </span>
+            )}
+          </div>
+          
+          <h3 className="font-outfit font-medium text-[15px] text-zinc-900 tracking-tight dark:text-white">
+            {item.name}
+          </h3>
+        </div>
 
-      {/* Text */}
-      <div className="relative z-10 flex flex-col gap-2">
-        <h3 className="font-semibold text-[14px] text-zinc-900 tracking-tight dark:text-white">
-          {item.title}
-        </h3>
-        <p className="text-[12.5px] text-zinc-500 leading-relaxed dark:text-white/40">
-          {item.description}
+        <p className="font-outfit font-light text-[14px] text-zinc-700 leading-relaxed dark:text-zinc-300">
+          {item.message}
         </p>
       </div>
 
@@ -198,7 +202,7 @@ function Card({ item, dimmed, onHoverStart, onHoverEnd }: CardProps) {
         aria-hidden="true"
         className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full transition-all duration-500 group-hover:w-full"
         style={{
-          background: `linear-gradient(to right, ${item.color}80, transparent)`,
+          backgroundImage: `linear-gradient(to right, ${item.color}80, transparent)`,
         }}
       />
     </motion.div>
@@ -210,18 +214,52 @@ Card.displayName = "Card";
 // ─── Main export ──────────────────────────────────────────────────────────────────
 
 export interface SpotlightCardsProps {
-  items?: SpotlightItem[];
   eyebrow?: string;
   heading?: string;
   className?: string;
+  posts: Post[];
+  currentUser: any;
 }
 
 export default function SpotlightCards({
-  items = DEFAULT_ITEMS,
+  posts: initialPosts,
+  currentUser,
   eyebrow = "Community Wall",
   className,
 }: SpotlightCardsProps) {
   const [hoveredTitle, setHoveredTitle] = useState<string | null>(null);
+
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(initialPosts.length === 12);
+
+  const { ref, inView } = useInView({
+      threshold: 0, 
+      rootMargin: "100px", 
+  });
+
+  useEffect(() => {
+      if (inView && hasMore) {
+          loadMorePosts();
+      }
+  }, [inView, hasMore]);
+
+  const loadMorePosts = async () => {
+      const result = await getMessage(page, 12);
+      
+      if (result?.posts) {
+          if (result.posts.length === 0) {
+              setHasMore(false); 
+          } else {
+              setPosts((prevPosts) => [...prevPosts, ...result.posts]);
+              setPage((prevPage) => prevPage + 1);
+              
+              if (result.posts.length < 12) {
+                  setHasMore(false); 
+              }
+          }
+      }
+  };
 
   return (
     <div
@@ -251,16 +289,45 @@ export default function SpotlightCards({
 
       {/* Card grid */}
       <div className="relative grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {items.map((item) => (
+        {posts.map((post) => {
+
+          const isAuthor = currentUser?.id === post.userId;
+          const isAdmin = currentUser?.role === "ADMIN";
+          const canDelete = isAuthor || isAdmin;
+
+          const cardItem = {
+              id: post.id,
+              name: post.user.name,
+              message: post.content,
+              imageUrl: post.user.image || "",
+              color: colors[Math.floor(Math.random() * colors.length)],
+          };
+
+          return (
           <Card
-            dimmed={hoveredTitle !== null && hoveredTitle !== item.title}
-            item={item}
-            key={item.title}
+            dimmed={hoveredTitle !== null && hoveredTitle !== post.id}
+            item={cardItem}
+            key={post.id}
             onHoverEnd={() => setHoveredTitle(null)}
-            onHoverStart={() => setHoveredTitle(item.title)}
+            onHoverStart={() => setHoveredTitle(cardItem.name)}
+            canDelete={canDelete}
           />
-        ))}
+          )
+        })}
       </div>
+
+      {hasMore && (
+          <div ref={ref} className="w-full flex justify-center items-center py-8 mt-4">
+              <Loader2 className="w-6 h-6 text-zinc-500 animate-spin" />
+          </div>
+      )}
+      
+      {!hasMore && posts.length > 12 && (
+          <div className="w-full text-center py-8 mt-4 text-xs text-zinc-500 font-medium tracking-wider uppercase">
+              End of messages
+          </div>
+      )}
+
     </div>
   );
 }

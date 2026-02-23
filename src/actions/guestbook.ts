@@ -11,7 +11,7 @@ const validateMessage = z.object({
     message: z.string().min(1, "Message must be at least 1 character").max(100, "Message must be at most 100 characters").transform((message) => message.trim())
 })
 
-const submitMessage = async (formData: FormData) => {
+export const submitMessage = async (formData: FormData) => {
     try {
      const session = await auth.api.getSession({
         headers: await headers()
@@ -42,4 +42,65 @@ const submitMessage = async (formData: FormData) => {
     }
 }
 
-export default submitMessage;
+export const deleteMessage = async (postId: string) => {
+   try {
+      const session = await auth.api.getSession({
+         headers: await headers()
+      })
+      if (!session?.user) {
+         return { error: "Unauthorized" }
+      }
+      const post = await prisma.post.findUnique({
+         where: {
+            id: postId
+         }
+      })
+      if (!post) {
+         return { error: "Post not found" }
+      }
+      
+      const isAuthor = post.userId === session.user.id
+      const isAdmin = session.user.role === "ADMIN"
+      
+      if (!isAuthor && !isAdmin) {
+         return { error: "Unauthorized" }
+      }
+
+      await prisma.post.delete({
+         where: {
+            id: postId
+         }
+      })
+      revalidatePath("/guestbook")
+      return { success: true }
+   } catch (error) {
+      console.error("Error deleting message:", error)
+      return { error: "Failed to delete message" }
+   }
+}
+
+export const getMessage = async (page: number, limit: number = 12) => {
+   try {
+      const posts = await prisma.post.findMany({
+         skip: page * limit,
+         take: limit,
+         orderBy: {
+               updatedAt: 'desc',
+         },
+         include: {
+               user: {
+                  select: {
+                     name: true,
+                     image: true,
+                     role: true,
+                  }
+               }
+         }
+      });
+
+      return { posts };
+    } catch (error) {
+        console.error("Failed to load more messages:", error);
+        return { error: "Failed to load messages" };
+    }
+}

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog"
 import { FaGithub, FaGoogle } from 'react-icons/fa6';
 import { useState } from 'react';
-import submitMessage from '@/actions/guestbook';
+import { submitMessage } from '@/actions/guestbook';
 
 const MessageCard = () => {
 
@@ -68,37 +68,37 @@ const MessageCard = () => {
                                 </button>
                             </div>
                             <form action={clientSubmit} className="flex flex-col gap-2">
-                <input 
-                    type="text" 
-                    name="message" // MUST have a name attribute for FormData to catch it
-                    value={message}
-                    onChange={(e) => {
-                        setMessage(e.target.value);
-                        if (error) setError(""); // Clear error when they start typing again
-                    }}
-                    placeholder="Your message..." 
-                    className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all"
-                    disabled={isSubmitting}
-                />
-                
-                {/* Show Zod errors beautifully */}
-                {error && <p className="text-xs text-red-400 px-1">{error}</p>}
+                                <input 
+                                    type="text" 
+                                    name="message" // MUST have a name attribute for FormData to catch it
+                                    value={message}
+                                    onChange={(e) => {
+                                        setMessage(e.target.value);
+                                        if (error) setError(""); // Clear error when they start typing again
+                                    }}
+                                    placeholder="Your message..." 
+                                    className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all"
+                                    disabled={isSubmitting}
+                                />
+                                
+                                {/* Show Zod errors beautifully */}
+                                {error && <p className="text-xs text-red-400 px-1">{error}</p>}
 
-                <div className="flex justify-end mt-1">
-                    <button
-                        type="submit"
-                        disabled={isSubmitting || !message.trim()}
-                        className="flex items-center justify-center gap-2 bg-zinc-100 hover:bg-white text-zinc-900 font-medium py-1.5 px-4 rounded-full transition-colors duration-300 text-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                        {isSubmitting ? (
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                        ) : (
-                            <Pen className='h-3 w-3' />
-                        )}
-                        {isSubmitting ? 'Submitting...' : 'Submit'}
-                    </button>
-                </div>
-            </form>
+                                <div className="flex justify-end mt-1">
+                                    <button
+                                        type="submit"
+                                        disabled={isSubmitting || !message.trim()}
+                                        className="flex items-center justify-center gap-2 bg-zinc-100 hover:bg-white text-zinc-900 font-medium py-1.5 px-4 rounded-full transition-colors duration-300 text-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                    >
+                                        {isSubmitting ? (
+                                            <Loader2 className="h-3 w-3 animate-spin" />
+                                        ) : (
+                                            <Pen className='h-3 w-3' />
+                                        )}
+                                        {isSubmitting ? 'Submitting...' : 'Submit'}
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     ) : (<div className="flex flex-col items-center justify-center gap-4 w-full h-full min-h-[100px]">
                             <p className="text-zinc-400 text-sm text-center font-outfit">
