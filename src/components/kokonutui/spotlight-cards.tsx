@@ -58,9 +58,10 @@ interface CardProps {
   canDelete: boolean
   onHoverStart: () => void;
   onHoverEnd: () => void;
+  onDelete?: () => void;
 }
 
-function Card({ item, dimmed, canDelete, onHoverStart, onHoverEnd }: CardProps) {
+function Card({ item, dimmed, canDelete, onHoverStart, onHoverEnd, onDelete }: CardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -103,6 +104,10 @@ function Card({ item, dimmed, canDelete, onHoverStart, onHoverEnd }: CardProps) 
     if (result?.error) {
       alert(result.error);
       setIsDeleting(false);
+    } else {
+        if (onDelete) {
+            onDelete();
+        }
     }
   }
 
@@ -137,9 +142,9 @@ function Card({ item, dimmed, canDelete, onHoverStart, onHoverEnd }: CardProps) 
         <button
           onClick={handleDelete}
           disabled={isDeleting}
-          className="absolute top-2 right-2 z-10 rounded-full bg-white p-1 text-zinc-900 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition duration-300 hover:bg-zinc-100 dark:bg-white/3 dark:text-white dark:hover:bg-white/14"
+          className="absolute top-2 right-2 z-10 rounded-full bg-white p-1 text-zinc-900 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition duration-300 hover:bg-zinc-100 dark:bg-white/3 dark:text-white dark:hover:bg-white/14 cursor-pointer"
         >
-          <Trash2 className="h-4 w-4" />
+          {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
         </button>
       )}
       {/* Static accent tint — always visible */}
@@ -239,6 +244,11 @@ export default function SpotlightCards({
   });
 
   useEffect(() => {
+      // Keep state in sync with external prop changes (new posts)
+      setPosts(initialPosts);
+  }, [initialPosts]);
+
+  useEffect(() => {
       if (inView && hasMore) {
           loadMorePosts();
       }
@@ -251,7 +261,13 @@ export default function SpotlightCards({
           if (result.posts.length === 0) {
               setHasMore(false); 
           } else {
-              setPosts((prevPosts) => [...prevPosts, ...result.posts]);
+              setPosts((prevPosts) => {
+                  // Only add posts that don't already exist to prevent duplicates during fast scrolling
+                  const newPosts = result.posts.filter(
+                      newP => !prevPosts.find(p => p.id === newP.id)
+                  );
+                  return [...prevPosts, ...newPosts];
+              });
               setPage((prevPage) => prevPage + 1);
               
               if (result.posts.length < 12) {
@@ -259,6 +275,10 @@ export default function SpotlightCards({
               }
           }
       }
+  };
+
+  const handleDeletePost = (postId: string) => {
+      setPosts(prev => prev.filter(post => post.id !== postId));
   };
 
   return (
@@ -311,6 +331,7 @@ export default function SpotlightCards({
             onHoverEnd={() => setHoveredTitle(null)}
             onHoverStart={() => setHoveredTitle(cardItem.name)}
             canDelete={canDelete}
+            onDelete={() => handleDeletePost(post.id)}
           />
           )
         })}

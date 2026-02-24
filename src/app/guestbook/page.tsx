@@ -25,7 +25,7 @@ const GuestBook = async () => {
         select: {
           name: true,
           image: true,
-          role: true
+          role: true,
         }
       }
     }
