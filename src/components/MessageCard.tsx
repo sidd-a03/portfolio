@@ -61,7 +61,7 @@ const MessageCard = () => {
                                 </div>
                                 <button
                                     onClick={async () => await signOut()}
-                                    className="p-1.5 text-zinc-400 hover:text-red-400 bg-zinc-800/50 hover:bg-red-400/10 rounded-lg transition-colors duration-300"
+                                    className="p-1.5 text-zinc-400 hover:text-red-400 bg-zinc-800/50 hover:bg-red-400/10 rounded-lg transition-colors duration-300 cursor-pointer"
                                     title="Sign out"
                                 >
                                     <LogOut className="h-4 w-4" />
@@ -77,7 +77,7 @@ const MessageCard = () => {
                                         if (error) setError(""); // Clear error when they start typing again
                                     }}
                                     placeholder="Your message..." 
-                                    className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-600 transition-all"
+                                    className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-1 transition-all"
                                     disabled={isSubmitting}
                                 />
                                 

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { bgColor } from "@/lib/utils";
 
 
 const validateMessage = z.object({
@@ -26,10 +27,14 @@ export const submitMessage = async (formData: FormData) => {
      if (!message.success) {
         return { error: message.error.issues[0].message }
      }
+
+     const randomColor = bgColor();
+
      await prisma.post.create({
         data: {
             content: message.data.message,
-            userId: session.user.id
+            userId: session.user.id,
+            color: randomColor
         }
      })
      

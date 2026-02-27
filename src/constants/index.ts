@@ -1,4 +1,4 @@
-import { Book, Code2, Database, FolderKanban, House, Layout, LinkIcon, User, } from "lucide-react";
+import { Book, FolderKanban, House, LinkIcon, User, } from "lucide-react";
 import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub, FaBluesky } from "react-icons/fa6";
 import { ItemTypes, FileTypes, CarouselItem } from "@/types";
 import {
@@ -36,17 +36,13 @@ import {
   siPhp,
   siRuby,
   siC,
-  siTensorflow,
-  siStorybook,
   siTailwindcss,
-  siExpo,
-  siFramer,
   siShadcnui,
   siVercel,
   siAppwrite,
-  siTqdm,
   siZod
 } from "simple-icons";
+import type { SimpleIcon } from "simple-icons";
 
 
 
@@ -193,7 +189,7 @@ export const row3 = [
 ];
 
 
-export const programmingLanguages: Record<string, any> = {
+export const programmingLanguages: Record<string, SimpleIcon> = {
   "JavaScript": siJavascript,
   "TypeScript": siTypescript,
   "Python": siPython,
@@ -244,3 +240,30 @@ export const projects = [
       liveUrl: "https://sidd-a03-movie.vercel.app"
     },
   ];
+
+
+export const CARD_COLORS = [
+  // Blue Family
+  '#182449', // Muted Navy
+  '#1B1F3B', // Dark Indigo
+  '#1C2541', // Steel Blue
+  '#16213E', // Night Blue
+
+  // Purple Family
+  '#241734', // Deep Plum
+  '#2A1E3F', // Muted Violet
+  '#261C2C', // Dark Mauve
+  '#2C1A47', // Royal Shadow
+
+  // Teal / Green Family
+  '#0F2E2E', // Dark Cyan
+  '#0E2A24', // Forest Teal
+  '#12372A', // Muted Emerald
+  '#102820', // Deep Green
+
+  // Warm Dark Family
+  '#2A1A1A', // Dark Wine
+  '#2C1624', // Burgundy Shadow
+  '#301B2D', // Berry Night
+  '#2B1F17', // Burnt Cocoa
+];

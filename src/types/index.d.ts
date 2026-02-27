@@ -51,14 +51,16 @@ export interface SpotlightItem {
   imageUrl: string
   name: string;
   message: string;
-  color: string;
+  time: string
+  color: string
 }
 
 export interface Post {
     id: string;
     content: string;
-    updatedAt: Date;
+    createdAt: Date;
     userId: string;
+    color: string;
     user: { name: string; image: string | null; role: string };
 };
 
