@@ -35,7 +35,7 @@ const LetsConnectButton = ({ children }: { children: React.ReactNode }) => {
         <DrawerFooter className="flex flex-col items-center justify-center gap-4 mt-8 pb-8">
           <div className="font-outfit text-sm font-medium tracking-wide text-zinc-400">CONNECT ON SOCIALS</div>
           <div className="flex gap-6">
-            {linkItems.filter(item => item.title !== "Instagram").map((item, index) => (
+            {linkItems.filter(item => item.title !== "Bluesky" && item.title !== "Guest Book").map((item, index) => (
               <Link key={index} href={item.url} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white transition-colors">
                 <item.icon className="h-5 w-5" />
               </Link>
