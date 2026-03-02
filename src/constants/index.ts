@@ -40,7 +40,9 @@ import {
   siShadcnui,
   siVercel,
   siAppwrite,
-  siZod
+  siZod,
+  siMongoose,
+  siClerk,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
@@ -238,6 +240,15 @@ export const projects = [
       githubUrl: "https://github.com/sidd-a03/react-movie-app",
       tags: [siReact, siTailwindcss, siJavascript, siVite, siAppwrite],
       liveUrl: "https://sidd-a03-movie.vercel.app"
+    },
+    {
+      id: 3,
+      title: "A Movie Ticket Booking App",
+      description: "A responsive, full-stack web application for browsing movies and booking tickets in real time. Built with a fast Vite frontend and a robust Express/MongoDB backend, featuring interactive seat mapping, secure user authentication with Clerk, and seamless checkout flows.",
+      inProgress: true,
+      videoUrl: "/assets/videos/movie_booking_app.mp4",
+      tags: [siReact, siTailwindcss, siTypescript, siVite, siExpress, siClerk, siMongodb, siMongoose, siShadcnui],
+      liveUrl: "http://localhost:5173"
     },
   ];
 

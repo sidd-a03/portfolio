@@ -67,10 +67,11 @@ export interface Post {
 export interface Project {
     id: number;
     title: string;
+    inProgress?: boolean;
     description: string;
     imageUrl?: string;
     videoUrl?: string;
     tags: SimpleIcon[];
     githubUrl?: string;
-    liveUrl: string;
+    liveUrl?: string;
 }
