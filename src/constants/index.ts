@@ -43,6 +43,8 @@ import {
   siZod,
   siMongoose,
   siClerk,
+  siExpo,
+  siBetterauth,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
@@ -160,6 +162,7 @@ export const row1 = [
   siReact,
   siNextdotjs,
   siVite,
+  siExpo,
   siMarkdown,
 ];
 
@@ -168,6 +171,7 @@ export const row2 = [
   siExpress,
   siMongodb,
   siPostgresql,
+  siBetterauth,
   siPrisma,
   siJsonwebtokens, 
   siSocketdotio,     // websocket fallback
@@ -229,7 +233,7 @@ export const projects = [
       title: "My Portfolio",
       description: "A serverless, full-stack portfolio built with Next.js and Prisma. Features a sleek, interactive Bento grid UI and a live database-driven guestbook.",
       videoUrl: "/assets/videos/my_portfolio.mp4",
-      tags: [siNextdotjs, siTailwindcss, siReact, siTypescript, siShadcnui, siPrisma, siPostgresql, siVercel, siZod],
+      tags: [siNextdotjs, siTailwindcss, siReact, siTypescript, siShadcnui, siPrisma, siBetterauth, siPostgresql, siVercel, siZod],
       liveUrl: "https://sidd-a03.vercel.app"
     },
     {
