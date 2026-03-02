@@ -8,6 +8,8 @@ import TechBadge from "./TechStackCard";
 
 const ProjectsCard = ({ project }: { project: Project }) => {
     const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+    const isLocalhost = project.liveUrl?.includes("localhost");
+    
     return (
         <div 
         key={project.id}
@@ -26,6 +28,17 @@ const ProjectsCard = ({ project }: { project: Project }) => {
                 </div>
             </div>
             <div className="p-8 flex flex-col flex-grow">
+                <Activity mode={project.inProgress ? "visible" : "hidden"}>
+                    <div className="mb-4">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                        </span>
+                        Work in Progress
+                    </div>
+                </div>
+                </Activity>
                 <div className="flex items-center justify-between mb-4">
                     <h3 className="text-2xl font-bold text-white">
                         {project.title}
@@ -36,9 +49,12 @@ const ProjectsCard = ({ project }: { project: Project }) => {
                             <FaGithub className="w-5 h-5" />
                         </Link>
                         </Activity>
-                        <Link href={project.liveUrl} className="text-gray-500 hover:text-white transition-colors">
-                            <Link2 className="w-5 h-5" />
-                        </Link>
+
+                        <Activity mode={isLocalhost ? "hidden" : "visible"}>
+                            <Link href={project.liveUrl || "#"} className="text-gray-500 hover:text-white transition-colors">
+                                <Link2 className="w-5 h-5" />
+                            </Link>
+                        </Activity>
                     </div>
                 </div>
                 
