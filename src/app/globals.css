@@ -197,6 +197,16 @@ body {
     color: var(--foreground);
 }
 
+::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
 .animate-bounce-music {
     /* Fallback height applied before animation kicks in fully to prevent any undefined states */
     height: 6px;
