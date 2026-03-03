@@ -15,60 +15,60 @@ interface Item {
 
 const notifications = [
   {
-    name: "Payment Received",
-    description: "0.05 ETH received from 0x71C...9A",
-    time: "15m ago",
-    icon: "💸",
-    color: "#00C9A7",
+    name: "CI Build Success",
+    description: "GitHub Actions workflow completed successfully",
+    time: "5m ago",
+    icon: "✅",
+    color: "#2ECC71",
+  },
+  {
+    name: "AWS Deployment",
+    description: "App deployed to AWS EC2 instance",
+    time: "12m ago",
+    icon: "☁️",
+    color: "#FF9900", // AWS Orange
+  },
+  {
+    name: "New Commit",
+    description: "Updated portfolio hero section",
+    time: "18m ago",
+    icon: "🐙",
+    color: "#ffffff", // GitHub White
   },
   {
     name: "User Signup",
-    description: "New user registered via Google Auth",
-    time: "10m ago",
+    description: "New user registered via Google OAuth",
+    time: "30m ago",
     icon: "👤",
     color: "#FFB800",
   },
   {
-    name: "Deployment",
-    description: "Project deployed to Vercel successfully",
-    time: "25m ago",
-    icon: "🚀",
-    color: "#1E86FF", // Vercel Blue
-  },
-  {
-    name: "New Star",
-    description: "Your repo sidd-a03/portfolio got a star",
-    time: "1h ago",
-    icon: "⭐",
-    color: "#FFD700", // Gold
-  },
-  {
-    name: "Database",
+    name: "Database Connected",
     description: "MongoDB Atlas cluster connected",
-    time: "2h ago",
+    time: "45m ago",
     icon: "🍃",
-    color: "#4DB33D", // Mongo Green
+    color: "#4DB33D",
   },
   {
-    name: "Git Push",
-    description: "sidd-a03 pushed to main",
-    time: "4h ago",
-    icon: "🐙",
-    color: "#ffffff", // White for GitHub
+    name: "API Response",
+    description: "GET /api/projects responded in 120ms",
+    time: "1h ago",
+    icon: "⚡",
+    color: "#1E86FF",
+  },
+  {
+    name: "Docker Build",
+    description: "Docker image built and pushed to registry",
+    time: "2h ago",
+    icon: "🐳",
+    color: "#2496ED", // Docker Blue
   },
   {
     name: "System Alert",
-    description: "High traffic spike detected on API",
-    time: "5h ago",
-    icon: "📢",
+    description: "High traffic spike detected on server",
+    time: "4h ago",
+    icon: "📈",
     color: "#FF3D71",
-  },
-  {
-    name: "Smart Contract",
-    description: "Contract verified on Etherscan",
-    time: "1d ago",
-    icon: "📜",
-    color: "#627EEA", // Ethereum Purple/Blue
   },
 ];
 
