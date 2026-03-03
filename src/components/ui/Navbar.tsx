@@ -157,7 +157,7 @@ function Navbar() {
 
         {/* Background pill — slides & resizes via same spring */}
         <motion.div
-          className="absolute top-1 h-[calc(100%-8px)] rounded-full pointer-events-none z-0"
+          className="absolute left-0 top-1 h-[calc(100%-8px)] rounded-full pointer-events-none z-0"
           style={{
             x: pillXSpring,
             width: pillWidthSpring,
