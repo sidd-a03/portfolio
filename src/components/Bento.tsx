@@ -1,20 +1,23 @@
-import { BellIcon } from "lucide-react"
+import { BellIcon } from "lucide-react";
 
-import { cn } from "@/lib/utils"
-import { BentoCard, BentoGrid } from "./ui/bento-grid"
-import { Marquee } from "./ui/marquee"
-import { AnimatedSpan, TypingAnimation, TerminalComponent } from "./ui/terminal"
-import { AnimatedNotificationList } from "./Notification"
-import { Globe } from "./ui/globe"
-import { files, row1, row2, row3 } from "@/constants"
-import TechStackCard from "./TechStackCard"
-import GradientText from "./gradient-text/GradientText"
-import { CopyButton } from "./ui/copy-button"
-
+import { cn } from "@/lib/utils";
+import { BentoCard, BentoGrid } from "./ui/bento-grid";
+import { Marquee } from "./ui/marquee";
+import {
+  AnimatedSpan,
+  TypingAnimation,
+  TerminalComponent,
+} from "./ui/terminal";
+import { AnimatedNotificationList } from "./Notification";
+import { Globe } from "./ui/globe";
+import { files, row1, row2, row3 } from "@/constants";
+import TechStackCard from "./TechStackCard";
+import GradientText from "./gradient-text/GradientText";
+import { CopyButton } from "./ui/copy-button";
 
 const features = [
   {
-    className: "col-span-3 lg:col-span-1 pt-4",
+    className: "col-span-3 lg:col-span-1 pt-2",
     background: (
       <div className="flex flex-col items-center justify-center py-5 sm:py-8">
         <div className="mb-6 flex justify-center text-xl font-bold text-foreground sm:text-2xl md:text-3xl">
@@ -57,54 +60,53 @@ const features = [
     ),
   },
   {
-    className: "col-span-3 lg:col-span-1 px-4 py-10",
+    className: "col-span-3 lg:col-span-1 px-4 py-7",
     background: (
-        <TerminalComponent className="">
-            <TypingAnimation delay={0}>$ cd projects</TypingAnimation>
-            <AnimatedSpan delay={800} className="text-blue-500">
-                portfolio
-            </AnimatedSpan>
-            <TypingAnimation delay={1600}>$ cd portfolio</TypingAnimation>
-            <TypingAnimation delay={2400}>$ pwd</TypingAnimation>
-            <AnimatedSpan delay={3200} className="text-green-500">
-                /home/sidd-a03/projects/portfolio
-            </AnimatedSpan>
-            <TypingAnimation delay={2400}>$ npm run dev</TypingAnimation>
-            <AnimatedSpan delay={3200} className="text-pink-500">
-                ▲ Next.js 16.1.1
-            </AnimatedSpan>
-            <AnimatedSpan delay={3200} className="text-blue-500">
-                Local: http://localhost:3000
-            </AnimatedSpan>
-        </TerminalComponent>
-    )
+      <TerminalComponent className="">
+        <TypingAnimation delay={0}>$ cd projects</TypingAnimation>
+        <AnimatedSpan delay={800} className="text-blue-500">
+          portfolio
+        </AnimatedSpan>
+        <TypingAnimation delay={1600}>$ cd portfolio</TypingAnimation>
+        <TypingAnimation delay={2400}>$ pwd</TypingAnimation>
+        <AnimatedSpan delay={3200} className="text-green-500">
+          /home/sidd-a03/projects/portfolio
+        </AnimatedSpan>
+        <TypingAnimation delay={2400}>$ npm run dev</TypingAnimation>
+        <AnimatedSpan delay={3200} className="text-pink-500">
+          ▲ Next.js 16.1.1
+        </AnimatedSpan>
+        <AnimatedSpan delay={3200} className="text-blue-500">
+          Local: http://localhost:3000
+        </AnimatedSpan>
+      </TerminalComponent>
+    ),
   },
   {
     Icon: BellIcon,
     name: "Notifications",
     description: "Get notified when something happens.",
-    className: "col-span-3 lg:row-span-2 lg:col-span-1 pt-10",
-    background: (
-      <AnimatedNotificationList />
-    ),
+    className: "col-span-3 lg:row-span-2 lg:col-span-1 pt-6",
+    background: <AnimatedNotificationList />,
   },
   {
     className: "col-span-3 lg:col-span-1 lg:row-span-2",
-    background: (
-        <Globe />
-    )
+    background: <Globe />,
   },
   {
     className: "col-span-3 lg:col-span-1",
     background: (
       <div className="relative flex flex-col items-center justify-center h-full w-full gap-5 p-6 text-center overflow-hidden group rounded-3xl">
-    
-        <div className="absolute inset-0 pointer-events-none opacity-30 transition-opacity duration-500 group-hover:opacity-60"
+        <div
+          className="absolute inset-0 pointer-events-none opacity-30 transition-opacity duration-500 group-hover:opacity-60"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)',
-            backgroundSize: '16px 16px',
-            maskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)',
-            WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)'
+            backgroundImage:
+              "radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)",
+            backgroundSize: "16px 16px",
+            maskImage:
+              "radial-gradient(circle at center, black 40%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(circle at center, black 40%, transparent 80%)",
           }}
         />
 
@@ -137,7 +139,7 @@ const features = [
           />
         </div>
       </div>
-    )
+    ),
   },
   {
     href: "/projects",
@@ -155,7 +157,7 @@ const features = [
               "relative w-32 cursor-pointer overflow-hidden rounded-xl border p-4",
               "border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]",
               "dark:border-gray-50/[.1] dark:bg-gray-50/[.10] dark:hover:bg-gray-50/[.15]",
-              "transform-gpu blur-[1px] transition-all duration-300 ease-out hover:blur-none"
+              "transform-gpu blur-[1px] transition-all duration-300 ease-out hover:blur-none",
             )}
           >
             <div className="flex flex-row items-center gap-2">
@@ -171,15 +173,14 @@ const features = [
       </Marquee>
     ),
   },
-    
-]
+];
 
 export function Bento() {
   return (
-    <BentoGrid>
+    <BentoGrid className="auto-rows-[20rem]">
       {features.map((feature, idx) => (
         <BentoCard key={idx} {...feature} />
       ))}
     </BentoGrid>
-  )
+  );
 }
