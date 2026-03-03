@@ -3,13 +3,14 @@ import { useEffect, useRef, useCallback } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import Link from "next/link";
 import useActive from "@/stores/useActive";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, Link as LinkIcon, Book } from "lucide-react";
 
 function Navbar() {
   const activeTab = useActive((state) => state.activeTab);
   const setActiveTab = useActive((state) => state.setActiveTab);
   const pathname = usePathname();
+  const router = useRouter();
 
   const tabs = [
     { name: "Home", url: "/" },
@@ -118,12 +119,23 @@ function Navbar() {
   );
 
   // Click handler: set state + move both lamp & pill in the same frame
+  // Uses a slight delay before routing to prevent Next.js from blocking the animation
   const handleTabClick = useCallback(
-    (tabName: string) => {
+    (e: React.MouseEvent<HTMLAnchorElement>, tabName: string, url: string) => {
+      if (activeTab === tabName) return; // No need to animate or delay if already here
+
+      e.preventDefault(); // Stop instant navigation
+
       setActiveTab(tabName);
       moveTo(tabName);
+
+      // Give the spring animation 150ms to play smoothly before the main thread
+      // gets blocked by Next.js's heavy route transition rendering.
+      setTimeout(() => {
+        router.push(url);
+      }, 150);
     },
-    [setActiveTab, moveTo],
+    [activeTab, setActiveTab, moveTo, router],
   );
 
   return (
@@ -159,7 +171,7 @@ function Navbar() {
             key={tab.name}
             href={tab.url}
             ref={(el) => setTabRef(tab.name, el)}
-            onClick={() => handleTabClick(tab.name)}
+            onClick={(e) => handleTabClick(e, tab.name, tab.url)}
             className="relative z-[1] cursor-pointer text-sm text-white px-6 py-2 rounded-full"
           >
             <span className="font-outfit hidden md:inline">{tab.name}</span>
@@ -179,7 +191,7 @@ function Navbar() {
             <div className="bg-[#121212] backdrop-blur-xl border border-white/10 rounded-2xl p-2 w-[280px] flex flex-col gap-1 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
               {moreItems.map((item) => (
                 <Link
-                  onClick={() => handleTabClick("More")}
+                  onClick={(e) => handleTabClick(e, "More", item.url)}
                   href={item.url}
                   key={item.name}
                   className="flex items-center gap-4 p-3 rounded-xl hover:bg-white/10 transition-colors"
