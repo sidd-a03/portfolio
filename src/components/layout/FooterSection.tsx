@@ -24,9 +24,9 @@ const FooterSection = () => {
             </h1>
         </Activity>
         <div className="px-8 md:px-14 flex flex-col items-center w-full">
-            <div className={hide ? "hidden" : "w-full"}>
+            {!hide && (
                 <FooterBento />
-            </div>
+            )}
             <CTASection />
         </div>
         <Footer />
