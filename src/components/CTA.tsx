@@ -1,3 +1,4 @@
+import { myEmail } from "@/constants";
 import Link from "next/link";
 
 export default function CTASection() {
@@ -11,7 +12,7 @@ export default function CTASection() {
         <h2 className="font-outfit font-bold text-4xl md:text-6xl tracking-tight text-white mb-6">
           Have an idea? <br className="md:hidden" />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
-            Let's build it.
+            Let&apos;s build it.
           </span>
         </h2>
         
@@ -20,7 +21,7 @@ export default function CTASection() {
         </p>
 
         <Link 
-          href="mailto:achintasiddhanta0304@gmail.com" 
+          href={`mailto:${myEmail}`} 
           className="group relative inline-flex items-center justify-center px-8 py-3 font-semibold text-white transition-all duration-300 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:scale-105 hover:shadow-[0_0_20px_rgba(139,92,246,0.3)]"
         >
           <span className="font-outfit font-light">Say Hello</span>

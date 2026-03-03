@@ -1,3 +1,4 @@
+import { myEmail } from "@/constants"
 import { ArrowUpRight, Mail } from "lucide-react"
 import Link from "next/link"
 import React from "react"
@@ -5,7 +6,7 @@ import React from "react"
 const ConnectComponent = () => {
   return (
     <Link
-      href="mailto:achintasiddhanta0304@gmail.com"
+      href="mailto:hello@achinta.in"
       className="group flex flex-col justify-between rounded-xl bg-transparent border border-zinc-800 p-6 transition-colors duration-300 relative overflow-hidden"
     >
       <div className="absolute right-4 top-4">
@@ -17,7 +18,7 @@ const ConnectComponent = () => {
       </div>
       <div className="z-10">
         <h3 className="text-xl font-semibold text-zinc-100 mb-1">Email Me</h3>
-        <p className="text-zinc-500 text-sm">achintasiddhanta0304@gmail.com</p>
+        <p className="font-outfit font-semibold text-zinc-500 text-lg">{myEmail}</p>
       </div>
 
       <div className="absolute -right-6 -bottom-6 opacity-5 group-hover:opacity-10 transition-opacity duration-500">

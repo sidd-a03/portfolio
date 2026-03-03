@@ -3,6 +3,7 @@ import { CopyButton } from "../ui/copy-button";
 import LetsConnectButton from "../LetsConnectButton";
 import { HoverBorderGradient } from "../ui/hover-border-gradient";
 import { ArrowRight } from "lucide-react";
+import { myEmail } from "@/constants";
 
 const HeroSection = () => {
     return (
@@ -54,11 +55,11 @@ const HeroSection = () => {
                         </LetsConnectButton>
 
                          <CopyButton
-                            content="achintasiddhanta0304@gmail.com"
-                            initialText="Copy my email"
+                            content={myEmail}
+                            initialText={myEmail}
                             copiedText="Copied!"
                             variant="outline"
-                            className="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300 h-full text-lg px-6 w-[170px] justify-center"
+                            className="rounded-full font-outfit font-light cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-300 h-full text-lg px-8 w-[180px] justify-center"
                         />
                     </div>
 

@@ -1,16 +1,14 @@
-import { ArrowRight, X } from "lucide-react"
+import { X } from "lucide-react"
 import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import ConnectComponent from "./ConnectComponent"
-import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
 import { linkItems } from "@/constants";
 import Link from "next/link";
 

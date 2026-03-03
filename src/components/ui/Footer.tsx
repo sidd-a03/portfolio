@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Logo from "../Logo"
-import { linkItems } from "@/constants"
+import { linkItems, myEmail } from "@/constants"
 import useActive from "@/stores/useActive"
 
 const Footer = () => {
@@ -33,7 +33,7 @@ const Footer = () => {
                 </div>
             </div>
 
-            <div className="flex items-start justify-start sm:justify-end gap-16 md:gap-24 w-full sm:w-auto">
+            <div className="flex items-start justify-between gap-16 md:gap-24 w-full sm:w-auto">
                 <div>
                     <h2 className="font-semibold mb-5 text-gray-800">GENERAL</h2>
                     <ul className="text-sm space-y-2">
@@ -44,8 +44,8 @@ const Footer = () => {
                 </div>
                 <div>
                     <h2 className="font-semibold mb-5 text-gray-800">GET IN TOUCH</h2>
-                    <div className="text-sm md:text-md space-y-2">
-                        <p>achintasiddhanta0304@gmail.com</p>
+                    <div className="text-md space-y-2">
+                        <p>{myEmail}</p>
                     </div>
                 </div>
             </div>
