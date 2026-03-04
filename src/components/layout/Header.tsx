@@ -4,22 +4,22 @@ import { CommandKey } from "@/components/CommandKey";
 import Logo from "../Logo";
 
 export default function Header() {
-    return (
-        <header className="fixed top-0 left-0 w-full z-100 pointer-events-none">
-            <div className="flex justify-center md:grid md:grid-cols-[auto_1fr_auto] items-center px-6 pt-5">
+  return (
+    <header className="fixed top-0 left-0 w-full z-100 pointer-events-none">
+      <div className="flex justify-center md:grid md:grid-cols-[auto_1fr_auto] items-center px-6 pt-5">
                         
                 <Link href="/" className="hidden md:block text-white font-semibold text-lg select-none pointer-events-auto">
-                    <Logo height={26} width={26} />
-                </Link>
+          <Logo height={26} width={26} />
+        </Link>
 
                 <div className="hidden md:block justify-center pointer-events-auto">
-                    <Navbar />
-                </div>
+          <Navbar />
+        </div>
 
-                <div className="pointer-events-auto md:col-start-3 md:justify-end"> 
-                    <CommandKey />
-                </div>
-            </div>
-        </header>   
-    );
+        <div className="pointer-events-auto md:col-start-3 md:justify-end">
+          <CommandKey />
+        </div>
+      </div>
+    </header>
+  );
 }

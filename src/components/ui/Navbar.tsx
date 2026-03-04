@@ -4,7 +4,14 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 import Link from "next/link";
 import useActive from "@/stores/useActive";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Link as LinkIcon, Book } from "lucide-react";
+import {
+  ChevronDown,
+  Link as LinkIcon,
+  Book,
+  House,
+  User,
+  FolderKanban,
+} from "lucide-react";
 
 function Navbar() {
   const activeTab = useActive((state) => state.activeTab);
@@ -13,9 +20,9 @@ function Navbar() {
   const router = useRouter();
 
   const tabs = [
-    { name: "Home", url: "/" },
-    { name: "About", url: "/about" },
-    { name: "Projects", url: "/projects" },
+    { name: "Home", url: "/", icon: House },
+    { name: "About", url: "/about", icon: User },
+    { name: "Projects", url: "/projects", icon: FolderKanban },
   ];
 
   const moreItems = [
@@ -172,8 +179,9 @@ function Navbar() {
             href={tab.url}
             ref={(el) => setTabRef(tab.name, el)}
             onClick={(e) => handleTabClick(e, tab.name, tab.url)}
-            className="relative z-[1] cursor-pointer text-sm text-white px-6 py-2 rounded-full"
+            className="relative z-[1] cursor-pointer text-sm text-white px-6 py-2 rounded-full flex items-center justify-center"
           >
+            <tab.icon className="w-4 h-4 md:hidden" />
             <span className="font-outfit hidden md:inline">{tab.name}</span>
           </Link>
         ))}
