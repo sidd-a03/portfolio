@@ -10,7 +10,7 @@ import {
 } from "./ui/terminal";
 import { AnimatedNotificationList } from "./Notification";
 import { Globe } from "./ui/globe";
-import { files, row1, row2, row3 } from "@/constants";
+import { files, myEmail, row1, row2, row3 } from "@/constants";
 import TechStackCard from "./TechStackCard";
 import GradientText from "./gradient-text/GradientText";
 import { CopyButton } from "./ui/copy-button";
@@ -131,8 +131,8 @@ const features = [
 
         <div className="z-10">
           <CopyButton
-            content="achintasiddhanta0304@gmail.com"
-            initialText="Copy my email"
+            content={myEmail}
+            initialText={myEmail}
             copiedText="Copied!"
             variant="outline"
             className="rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 text-sm md:text-base px-6 py-2.5 border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:text-white"

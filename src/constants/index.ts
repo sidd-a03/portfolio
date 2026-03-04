@@ -83,6 +83,8 @@ export const linkItems: ItemTypes[] = [
     }
 ]
 
+export const myEmail = "hello@achinta.in";
+
 export const pageItems: ItemTypes[] = [
     {
         icon: House,
