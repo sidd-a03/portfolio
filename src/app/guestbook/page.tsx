@@ -56,7 +56,7 @@ const GuestBook = async () => {
         </div>
 
         <div className='px-8 md:px-14'>
-          <div className="z-10 flex w-full justify-center px-6 pb-24 relative">
+          <div className="z-10 flex w-full justify-center px-0.5 md:px-6 pb-24 relative">
             <div className="w-full max-w-md">
               <MessageCard />
             </div>
