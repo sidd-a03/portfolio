@@ -109,3 +109,32 @@ export const getMessage = async (page: number, limit: number = 12) => {
         return { error: "Failed to load messages" };
     }
 }
+
+export const getRecentUser = async () => {
+   try {
+      const recentUser = await prisma.user.findMany({
+         where: {
+            posts: { some: {} }
+         },
+         select: {
+            id: true,
+            image: true
+         },
+         take: 3,
+         orderBy: {
+            createdAt: "desc",
+         },
+      });
+
+      const totalUserCount = await prisma.user.count({
+         where: {
+            posts: { some: {} }
+         }
+      })
+
+      return { recentUser, totalUserCount };
+   } catch (error) {
+      console.error("Failed to load recent users:", error);
+      return { error: "Failed to load recent users" };
+   }
+}

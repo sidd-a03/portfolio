@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation"
 import CTASection from "../CTA"
 import FooterBento from "../FooterBento"
-import NotificationCenter from "../kokonutui/liquid-glass-card"
 import { AuroraText } from "../ui/aurora-text"
 import Footer from "../ui/Footer"
 import { Activity } from "react"
