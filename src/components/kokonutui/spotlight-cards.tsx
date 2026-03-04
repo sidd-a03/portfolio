@@ -59,7 +59,7 @@ function Card({ item, canDelete, onDelete }: CardProps) {
           onClick={handleDelete}
           disabled={isDeleting}
           aria-label="Delete feedback"
-          className="absolute top-4 right-4 p-2 rounded-full bg-black/20 text-white/40 opacity-0 group-hover:opacity-100 hover:bg-red-500/20 hover:text-red-400 transition-all duration-300 z-20 backdrop-blur-sm cursor-pointer"
+          className="absolute top-4 right-4 p-3 md:p-2 rounded-full bg-black/20 text-white/40 opacity-100 md:opacity-0 active:scale-95 active:bg-red-500/30 group-hover:opacity-100 hover:bg-red-500/20 hover:text-red-400 transition-all duration-300 z-20 backdrop-blur-sm cursor-pointer"
         >
           {isDeleting ? (
             <Loader2 className="h-4 w-4 animate-spin" />
