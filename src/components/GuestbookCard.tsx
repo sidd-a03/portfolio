@@ -1,7 +1,39 @@
+"use client"
+
+import { getRecentUser } from '@/actions/guestbook';
 import { BookOpenText } from 'lucide-react';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { AvatarCircles } from './ui/avatar-circles';
 
 const GuestbookCard = ({ title }: { title: string }) => {
+
+    const [recentUsers, setRecentUsers] = useState<{ id: string; image: string | null }[]>([]);
+    const [remainingCount, setRemainingCount] = useState(0);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchUsers = async () => {
+            try {
+                const result = await getRecentUser();
+                
+                if (result && !('error' in result)) {
+                    const users = result.recentUser || [];
+                    const total = result.totalUserCount || 0;
+                    
+                    setRecentUsers(users);
+                    setRemainingCount(Math.max(0, total - users.length));
+                }
+            } catch (error) {
+                console.error("Failed to fetch visitors", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        fetchUsers();
+    }, []);
+    
     return (
         <div className="flex w-full h-full flex-col p-4 lg:p-2">
             <div className="flex items-center justify-between mb-6 shrink-0">
@@ -21,11 +53,17 @@ const GuestbookCard = ({ title }: { title: string }) => {
                     <Link href="/guestbook" className="bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full max-w-[200px] border border-zinc-700 cursor-pointer">
                         {title}
                     </Link>
-                    <div className="flex -space-x-3 mt-1">
-                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 border-2 border-[#121212] flex items-center justify-center text-[10px] text-white font-bold">JD</div>
-                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 border-2 border-[#121212] flex items-center justify-center text-[10px] text-white font-bold">AS</div>
-                        <div className="w-7 h-7 rounded-full bg-zinc-800 border-2 border-[#121212] flex items-center justify-center text-[10px] text-zinc-400 font-bold">+12</div>
-                    </div>
+
+                    <div className="flex -space-x-3 mt-1 h-7">
+                        {isLoading ? (
+                            <span className="text-xs text-zinc-500">Loading visitors...</span>
+                        ) : (
+                            <>
+                                <AvatarCircles avatarUrls={recentUsers.map(user => user.image || "")} numPeople={remainingCount} />
+                            </>
+                        )}
+                    </div>   
+
                 </div>
             </div>
         </div>
