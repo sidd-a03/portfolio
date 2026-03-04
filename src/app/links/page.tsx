@@ -54,7 +54,7 @@ const Links = () => {
             <Link
               key={idx}
               href={link.url}
-              target="_blank"
+              target={link.title === "Guest Book" ? "" : "_blank"}
               className="group flex w-full items-center gap-4 rounded-3xl border border-white/5 bg-zinc-900/60 p-4 transition-all duration-300 hover:bg-zinc-800/80 hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black/50 border border-white/5 transition-transform duration-300 group-hover:scale-110">

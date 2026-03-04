@@ -1,12 +1,10 @@
-import { ActivityCalendar } from 'react-activity-calendar'
-import { FaGithub } from 'react-icons/fa6';
-import { programmingLanguages } from '@/constants';
-import { GitCommit } from 'lucide-react';
-import { getGithubContribution, getGithubResponse } from '@/lib/github';
-
+import { ActivityCalendar } from "react-activity-calendar";
+import { FaGithub } from "react-icons/fa6";
+import { programmingLanguages } from "@/constants";
+import { GitCommit } from "lucide-react";
+import { getGithubContribution, getGithubResponse } from "@/lib/github";
 
 export const GithubContribution = async () => {
-
   const { graph: contri } = await getGithubContribution();
 
   return (
@@ -20,53 +18,46 @@ export const GithubContribution = async () => {
           <span className="text-xl md:text-2xl font-bold">@sidd-a03</span>
         </div>
         <div className="mt-6 relative w-full flex-grow flex flex-col justify-end overflow-hidden">
-          <div className="overflow-x-auto overflow-y-hidden pb-2 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent flex justify-start md:justify-center">
-            <ActivityCalendar
-              data={contri}
-              colorScheme="dark"
-              theme={{
-                dark: [
-                  '#161B22',
-                  '#3730A3',
-                  '#5A65CC',
-                  '#8A9AFF',
-                  '#DCE0FF',
-                ],
-                light: [
-                  '#161B22',
-                  '#3730A3',
-                  '#5A65CC',
-                  '#8A9AFF',
-                  '#DCE0FF', 
-                ],
-              }}
-            />
+          <div
+            className="overflow-x-auto overflow-y-hidden pb-2 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent flex justify-start md:justify-center"
+            dir="rtl"
+          >
+            <div dir="ltr">
+              <ActivityCalendar
+                data={contri}
+                colorScheme="dark"
+                theme={{
+                  dark: ["#161B22", "#3730A3", "#5A65CC", "#8A9AFF", "#DCE0FF"],
+                  light: ["#161B22", "#3730A3", "#5A65CC", "#8A9AFF", "#DCE0FF"],
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
 export const GithubRepos = async () => {
   const { totalCount: totalRepo } = await getGithubResponse();
   return (
     <div className="absolute inset-0 flex flex-col justify-center px-8 transition-all duration-300 hover:bg-white/5 group">
-        <div className="flex items-center gap-2 text-neutral-400 mb-1">
-          <span className="text-sm font-medium">Repositories</span>
-          <div className="absolute right-6 top-6 h-2 w-2 rounded-full bg-pink-500/40 group-hover:scale-150 transition-transform" />
-          <div className="absolute right-12 top-10 h-1.5 w-1.5 rounded-full bg-pink-500/30" />
-          <div className="absolute right-8 top-14 h-3 w-3 rounded-full bg-pink-500/20" />
-        </div>
-        <span className="text-4xl font-bold text-pink-500">{totalRepo}</span>
+      <div className="flex items-center gap-2 text-neutral-400 mb-1">
+        <span className="text-sm font-medium">Repositories</span>
+        <div className="absolute right-6 top-6 h-2 w-2 rounded-full bg-pink-500/40 group-hover:scale-150 transition-transform" />
+        <div className="absolute right-12 top-10 h-1.5 w-1.5 rounded-full bg-pink-500/30" />
+        <div className="absolute right-8 top-14 h-3 w-3 rounded-full bg-pink-500/20" />
+      </div>
+      <span className="text-4xl font-bold text-pink-500">{totalRepo}</span>
     </div>
-  )
-}
+  );
+};
 
 export const GithubLanguage = async () => {
   const { languages } = await getGithubResponse();
 
-  const sorted = [...languages.entries()].sort((a, b) => b[1] - a[1])
+  const sorted = [...languages.entries()].sort((a, b) => b[1] - a[1]);
 
   if (sorted.length === 0) return null;
 
@@ -91,16 +82,24 @@ export const GithubLanguage = async () => {
           <path d={langIcon.path} />
         </svg>
       </div>
-      <span className={`text-4xl font-bold`} style={{ color: `#${langIcon.hex}` }}> {topLanguage} </span>
+      <span
+        className={`text-4xl font-bold`}
+        style={{ color: `#${langIcon.hex}` }}
+      >
+        {" "}
+        {topLanguage}{" "}
+      </span>
     </div>
-  )
-}
+  );
+};
 
 export const GithubCommits = async () => {
-
   const { commits: total } = await getGithubContribution();
 
-  const totalCommits = Object.values(total as Record<string, number>).reduce((sum, value) => sum + value, 0);
+  const totalCommits = Object.values(total as Record<string, number>).reduce(
+    (sum, value) => sum + value,
+    0,
+  );
 
   return (
     <div className="absolute inset-0 flex flex-col justify-center px-8 transition-all duration-300 hover:bg-white/5 group">
@@ -110,5 +109,5 @@ export const GithubCommits = async () => {
       </div>
       <span className="text-4xl font-bold text-teal-400">{totalCommits}</span>
     </div>
-  )
-}
+  );
+};

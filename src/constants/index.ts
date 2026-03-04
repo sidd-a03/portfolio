@@ -219,7 +219,7 @@ export const DEFAULT_ITEMS: CarouselItem[] = [
   },
   {
     title: 'I code',
-    imageUrl: "/assets/images/i_code.jpg",
+    imageUrl: "/assets/images/code.png",
     id: 2,
   },
   {
