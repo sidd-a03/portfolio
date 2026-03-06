@@ -4,19 +4,20 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Preloader from "@/components/kokonutui/Preloader";
 import FooterSection from "@/components/layout/FooterSection";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
+import { Toaster } from "react-hot-toast";
 
 const outfit = Outfit({
-    subsets: ["latin"],
-    variable: "--font-outfit",
-    display: "swap",
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
 });
 
 const instrumentSerif = Instrument_Serif({
-    subsets: ["latin"],
-    weight: "400",
-    variable: "--font-instrument",
-    display: "swap",
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -31,13 +32,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${outfit.variable} ${instrumentSerif.variable} min-h-screen flex flex-col antialiased`}
+      <body
+        className={`${outfit.variable} ${instrumentSerif.variable} min-h-screen flex flex-col antialiased`}
       >
-      <Preloader />
-      <Header />
-      <main className="flex-1">{children}</main>
-      <FooterSection />
-      <Analytics />
+        <Preloader />
+        <Header />
+        <main className="flex-1">{children}</main>
+        <FooterSection />
+        <Analytics />
+        <Toaster />
       </body>
     </html>
   );

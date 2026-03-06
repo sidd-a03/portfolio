@@ -18,13 +18,14 @@ import { deleteMessage, editMessage, getMessage } from "@/actions/guestbook";
 import { Loader2, Quote, Trash2, Pencil } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 import toast from "react-hot-toast";
+import { useSession } from "@/lib/auth-client";
 
 interface CardProps {
   item: SpotlightItem;
   dimmed: boolean;
   canDelete: boolean;
   onDelete?: () => void;
-  onEdit?: ((newContent: string) => void);
+  onEdit?: (newContent: string) => void;
 }
 
 function Card({ item, canDelete, onDelete, onEdit }: CardProps) {
@@ -61,7 +62,7 @@ function Card({ item, canDelete, onDelete, onEdit }: CardProps) {
     }
 
     startTransition(async () => {
-      const result = await editMessage(item.id, editContent); 
+      const result = await editMessage(item.id, editContent);
 
       if (result?.error) {
         toast.error(result.error, { position: "top-center" });
@@ -77,7 +78,7 @@ function Card({ item, canDelete, onDelete, onEdit }: CardProps) {
 
   const cancelEdit = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setEditContent(item.message); 
+    setEditContent(item.message);
     setIsEditing(false);
   };
 
@@ -201,10 +202,12 @@ export interface SpotlightCardsProps {
 
 export default function SpotlightCards({
   posts: initialPosts,
-  currentUser,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  currentUser: _currentUser,
   eyebrow = "Community Wall",
   className,
 }: SpotlightCardsProps) {
+  const { data: session } = useSession();
   const [hoveredTitle, setHoveredTitle] = useState<string | null>(null);
 
   const [posts, setPosts] = useState<Post[]>(initialPosts);
@@ -254,12 +257,12 @@ export default function SpotlightCards({
   };
 
   const handleEditPost = (postId: string, newContent: string) => {
-  setPosts((prev) =>
-    prev.map((post) =>
-      post.id === postId ? { ...post, content: newContent } : post
-    )
-  );
-};
+    setPosts((prev) =>
+      prev.map((post) =>
+        post.id === postId ? { ...post, content: newContent } : post,
+      ),
+    );
+  };
 
   const formatTime = (date: Date | string) => {
     const now = new Date();
@@ -313,8 +316,9 @@ export default function SpotlightCards({
       {/* Card grid */}
       <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         {posts.map((post) => {
-          const isAuthor = currentUser?.id === post.userId;
-          const isAdmin = currentUser?.role === "ADMIN";
+          const isAuthor = session?.user?.id === post.userId;
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const isAdmin = (session?.user as any)?.role === "ADMIN";
           const canDelete = isAuthor || isAdmin;
 
           const cardItem = {
@@ -333,7 +337,9 @@ export default function SpotlightCards({
               key={post.id}
               canDelete={canDelete}
               onDelete={() => handleDeletePost(post.id)}
-              onEdit={(newContent: string) => handleEditPost(post.id, newContent)}
+              onEdit={(newContent: string) =>
+                handleEditPost(post.id, newContent)
+              }
             />
           );
         })}
