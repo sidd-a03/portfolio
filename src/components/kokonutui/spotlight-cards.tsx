@@ -136,7 +136,6 @@ export default function SpotlightCards({
   });
 
   useEffect(() => {
-    // Keep state in sync with external prop changes (new posts)
     setPosts(initialPosts);
   }, [initialPosts]);
 

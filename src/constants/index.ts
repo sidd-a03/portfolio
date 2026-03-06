@@ -236,7 +236,7 @@ export const projects = [
       description: "A serverless, full-stack portfolio built with Next.js and Prisma. Features a sleek, interactive Bento grid UI and a live database-driven guestbook.",
       videoUrl: "/assets/videos/my_portfolio.mp4",
       tags: [siNextdotjs, siTailwindcss, siReact, siTypescript, siShadcnui, siPrisma, siBetterauth, siPostgresql, siVercel, siZod],
-      liveUrl: "https://sidd-a03.vercel.app"
+      liveUrl: "https://achinta.in"
     },
     {
       id: 2,
