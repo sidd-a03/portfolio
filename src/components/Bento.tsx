@@ -63,7 +63,7 @@ const features = [
     className: "col-span-3 lg:col-span-1 px-4 py-7",
     background: (
       <TerminalComponent className="">
-        <TypingAnimation delay={0}>$ cd projects</TypingAnimation>
+        <TypingAnimation delay={0}>$ ls projects</TypingAnimation>
         <AnimatedSpan delay={800} className="text-blue-500">
           portfolio
         </AnimatedSpan>
