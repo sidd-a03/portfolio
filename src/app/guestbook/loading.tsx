@@ -23,7 +23,7 @@ export default function Loading() {
           git commit -m
           <span className="bg-gradient-to-r from-red-400 to-orange-500 bg-clip-text text-transparent">
             {" "}
-            <AuroraText>"visited"</AuroraText>{" "}
+            <AuroraText>&quot;visited&quot;</AuroraText>{" "}
           </span>
         </h1>
       </div>

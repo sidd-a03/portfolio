@@ -60,7 +60,7 @@ export function CommandKey() {
         open={open}
         onOpenChange={setOpen}
         contentProps={{
-          onPointerDownOutside: (e: any) => {
+          onPointerDownOutside: (e: Event) => {
             if (
               buttonRef.current &&
               (e.target as Node) &&
