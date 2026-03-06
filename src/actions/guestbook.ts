@@ -84,6 +84,53 @@ export const deleteMessage = async (postId: string) => {
    }
 }
 
+export const editMessage = async (postId: string, message: string) => {
+   try {
+      const session = await auth.api.getSession({
+         headers: await headers()
+      })
+      if (!session?.user) {
+         return { error: "Unauthorized" }
+      }
+
+      const validatedFields = validateMessage.safeParse({ message: message })
+      
+      if (!validatedFields.success) {
+         return { error: validatedFields.error.issues[0].message }
+      }
+
+      const post = await prisma.post.findUnique({
+         where: {
+            id: postId
+         }
+      })
+      if (!post) {
+         return { error: "Post not found" }
+      }
+      
+      const isAuthor = post.userId === session.user.id
+      const isAdmin = session.user.role === "ADMIN"
+      
+      if (!isAuthor && !isAdmin) {
+         return { error: "Unauthorized" }
+      }
+
+      await prisma.post.update({
+         where: {
+            id: postId
+         },
+         data: {
+            content: validatedFields.data.message
+         }
+      })
+      revalidatePath("/guestbook")
+      return { success: true }
+   } catch (error) {
+      console.error("Error editing message:", error)
+      return { error: "Failed to edit message" }
+   }
+}
+
 export const getMessage = async (page: number, limit: number = 12) => {
    try {
       const posts = await prisma.post.findMany({
