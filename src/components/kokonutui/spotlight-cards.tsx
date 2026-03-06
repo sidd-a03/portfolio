@@ -10,13 +10,14 @@
  * @github https://github.com/kokonut-labs/kokonutui
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { cn } from "@/lib/utils";
 import { Post, SpotlightItem } from "@/types";
 import Image from "next/image";
 import { deleteMessage, getMessage } from "@/actions/guestbook";
 import { Loader2, Quote, Trash2 } from "lucide-react";
 import { useInView } from "react-intersection-observer";
+import toast from "react-hot-toast";
 
 interface CardProps {
   item: SpotlightItem;
@@ -26,20 +27,26 @@ interface CardProps {
 }
 
 function Card({ item, canDelete, onDelete }: CardProps) {
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   const handleDelete = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsDeleting(true);
-    const result = await deleteMessage(item.id);
-    if (result?.error) {
-      alert(result.error);
-      setIsDeleting(false);
-    } else {
-      if (onDelete) {
-        onDelete();
+    startTransition(async () => {
+      const result = await deleteMessage(item.id);
+      
+      if (result?.error) {
+        toast.error(result.error, {
+          position: "top-center",
+        });
+      } else {
+        toast.success("Message deleted!", {
+          position: "top-center",
+        });
+        if (onDelete) {
+          onDelete();
+        }
       }
-    }
+    });
   };
 
   return (
@@ -57,11 +64,11 @@ function Card({ item, canDelete, onDelete }: CardProps) {
       {canDelete && (
         <button
           onClick={handleDelete}
-          disabled={isDeleting}
+          disabled={isPending}
           aria-label="Delete feedback"
           className="absolute top-4 right-4 p-3 md:p-2 rounded-full bg-black/20 text-white/40 opacity-100 md:opacity-0 active:scale-95 active:bg-red-500/30 group-hover:opacity-100 hover:bg-red-500/20 hover:text-red-400 transition-all duration-300 z-20 backdrop-blur-sm cursor-pointer"
         >
-          {isDeleting ? (
+          {isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Trash2 className="h-4 w-4" />
@@ -136,7 +143,6 @@ export default function SpotlightCards({
   });
 
   useEffect(() => {
-    // Keep state in sync with external prop changes (new posts)
     setPosts(initialPosts);
   }, [initialPosts]);
 
