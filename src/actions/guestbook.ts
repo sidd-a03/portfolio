@@ -18,7 +18,7 @@ export const submitMessage = async (formData: FormData) => {
         headers: await headers()
      })   
      if (!session?.user) {
-        throw new Error("Unauthorized")
+        return { error: "Failed to submit message" };
      }
 
      const rawMessage = formData.get("message")
