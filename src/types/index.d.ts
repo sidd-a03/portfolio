@@ -75,3 +75,35 @@ export interface Project {
     githubUrl?: string;
     liveUrl?: string;
 }
+
+
+export interface LanguageNode {
+  name: string;
+}
+
+export interface LanguageEdge {
+  size: number;
+  node: LanguageNode;
+}
+
+export interface RepositoryNode {
+  name: string;
+  languages: {
+    edges: LanguageEdge[];
+  };
+}
+
+export interface GraphQLResponse {
+  data: {
+    viewer: {
+      repositories: {
+        pageInfo: {
+          hasNextPage: boolean;
+          endCursor: string | null;
+        };
+        nodes: RepositoryNode[];
+      };
+    };
+  };
+  errors?: any[];
+}
