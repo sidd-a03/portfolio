@@ -36,10 +36,14 @@ const MessageCard = () => {
     const result = await submitMessage(formData);
     if (result?.error) {
       setError(result.error);
-      toast.error(result.error);
+      toast.error(result.error, {
+        position: "top-center"
+      });
     } else {
       setMessage("");
-      toast.success("Message added to guestbook!");
+      toast.success("Message added to guestbook!", {
+        position: "top-center"
+      });
     }
     setIsSubmitting(false);
   };
