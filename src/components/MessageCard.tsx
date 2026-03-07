@@ -13,6 +13,7 @@ import {
 import { FaGithub, FaGoogle } from "react-icons/fa6";
 import { useState } from "react";
 import { submitMessage } from "@/actions/guestbook";
+import toast from "react-hot-toast";
 
 const MessageCard = () => {
   const { data: session, isPending } = useSession();
@@ -35,8 +36,14 @@ const MessageCard = () => {
     const result = await submitMessage(formData);
     if (result?.error) {
       setError(result.error);
+      toast.error(result.error, {
+        position: "top-center"
+      });
     } else {
       setMessage("");
+      toast.success("Message added to guestbook!", {
+        position: "top-center"
+      });
     }
     setIsSubmitting(false);
   };

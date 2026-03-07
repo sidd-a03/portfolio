@@ -10,36 +10,76 @@
  * @github https://github.com/kokonut-labs/kokonutui
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { cn } from "@/lib/utils";
 import { Post, SpotlightItem } from "@/types";
 import Image from "next/image";
-import { deleteMessage, getMessage } from "@/actions/guestbook";
-import { Loader2, Quote, Trash2 } from "lucide-react";
+import { deleteMessage, editMessage, getMessage } from "@/actions/guestbook";
+import { Loader2, Quote, Trash2, Pencil } from "lucide-react";
 import { useInView } from "react-intersection-observer";
+import toast from "react-hot-toast";
+import { useSession } from "@/lib/auth-client";
 
 interface CardProps {
   item: SpotlightItem;
   dimmed: boolean;
   canDelete: boolean;
   onDelete?: () => void;
+  onEdit?: (newContent: string) => void;
 }
 
-function Card({ item, canDelete, onDelete }: CardProps) {
-  const [isDeleting, setIsDeleting] = useState(false);
+function Card({ item, canDelete, onDelete, onEdit }: CardProps) {
+  const [isPending, startTransition] = useTransition();
+  const [isEditing, setIsEditing] = useState(false);
+  const [editContent, setEditContent] = useState(item.message);
 
   const handleDelete = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsDeleting(true);
-    const result = await deleteMessage(item.id);
-    if (result?.error) {
-      alert(result.error);
-      setIsDeleting(false);
-    } else {
-      if (onDelete) {
-        onDelete();
+    startTransition(async () => {
+      const result = await deleteMessage(item.id);
+
+      if (result?.error) {
+        toast.error(result.error, {
+          position: "top-center",
+        });
+      } else {
+        toast.success("Message deleted!", {
+          position: "top-center",
+        });
+        if (onDelete) {
+          onDelete();
+        }
       }
+    });
+  };
+
+  const handleEditSubmit = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    if (!editContent.trim() || editContent === item.message) {
+      setIsEditing(false);
+      return;
     }
+
+    startTransition(async () => {
+      const result = await editMessage(item.id, editContent);
+
+      if (result?.error) {
+        toast.error(result.error, { position: "top-center" });
+      } else {
+        toast.success("Message updated!", { position: "top-center" });
+        setIsEditing(false);
+        if (onEdit) {
+          onEdit(editContent);
+        }
+      }
+    });
+  };
+
+  const cancelEdit = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditContent(item.message);
+    setIsEditing(false);
   };
 
   return (
@@ -53,20 +93,32 @@ function Card({ item, canDelete, onDelete }: CardProps) {
       {/* Large decorative quote icon in the background */}
       <Quote className="absolute -bottom-6 -right-6 w-32 h-32 text-white opacity-[0.03] rotate-12 pointer-events-none transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12" />
 
-      {/* Delete Button - Only visible on hover for a cleaner default look */}
-      {canDelete && (
-        <button
-          onClick={handleDelete}
-          disabled={isDeleting}
-          aria-label="Delete feedback"
-          className="absolute top-4 right-4 p-3 md:p-2 rounded-full bg-black/20 text-white/40 opacity-100 md:opacity-0 active:scale-95 active:bg-red-500/30 group-hover:opacity-100 hover:bg-red-500/20 hover:text-red-400 transition-all duration-300 z-20 backdrop-blur-sm cursor-pointer"
-        >
-          {isDeleting ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Trash2 className="h-4 w-4" />
-          )}
-        </button>
+      {/* Action Buttons - Only visible on hover for a cleaner default look */}
+      {canDelete && !isEditing && (
+        <div className="absolute top-4 right-4 flex items-center gap-2 z-20 opacity-100 md:opacity-0 group-hover:opacity-100 transition-all duration-300">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsEditing(true);
+            }}
+            aria-label="Edit feedback"
+            className="p-3 md:p-2 rounded-full bg-black/20 text-white/40 active:scale-95 active:bg-blue-500/30 hover:bg-blue-500/20 hover:text-blue-400 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+          >
+            <Pencil className="h-4 w-4" />
+          </button>
+          <button
+            onClick={handleDelete}
+            disabled={isPending}
+            aria-label="Delete feedback"
+            className="p-3 md:p-2 rounded-full bg-black/20 text-white/40 active:scale-95 active:bg-red-500/30 hover:bg-red-500/20 hover:text-red-400 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+          >
+            {isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Trash2 className="h-4 w-4" />
+            )}
+          </button>
+        </div>
       )}
 
       {/* Header: Avatar, Name, and Date */}
@@ -98,9 +150,39 @@ function Card({ item, canDelete, onDelete }: CardProps) {
 
       {/* Feedback Message */}
       <div className="relative z-10 flex-grow">
-        <p className="text-white/80 leading-relaxed text-[15px] md:text-base font-outfit font-light tracking-wide">
-          &quot;{item.message}&quot;
-        </p>
+        {isEditing ? (
+          <div className="flex flex-col gap-2 mt-2">
+            <textarea
+              value={editContent}
+              onChange={(e) => setEditContent(e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full bg-white/10 text-white placeholder-white/50 border border-white/20 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none font-outfit text-[15px] md:text-base backdrop-blur-md"
+              rows={3}
+              autoFocus
+            />
+            <div className="flex gap-2 justify-end mt-1">
+              <button
+                onClick={cancelEdit}
+                disabled={isPending}
+                className="p-2 rounded-full bg-black/20 text-white/60 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleEditSubmit}
+                disabled={isPending}
+                className="p-2 px-4 rounded-full bg-blue-500 text-white font-medium hover:bg-blue-600 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
+                Save
+              </button>
+            </div>
+          </div>
+        ) : (
+          <p className="text-white/80 leading-relaxed text-[15px] md:text-base font-outfit font-light tracking-wide break-words">
+            &quot;{item.message}&quot;
+          </p>
+        )}
       </div>
     </div>
   );
@@ -120,10 +202,12 @@ export interface SpotlightCardsProps {
 
 export default function SpotlightCards({
   posts: initialPosts,
-  currentUser,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  currentUser: _currentUser,
   eyebrow = "Community Wall",
   className,
 }: SpotlightCardsProps) {
+  const { data: session } = useSession();
   const [hoveredTitle, setHoveredTitle] = useState<string | null>(null);
 
   const [posts, setPosts] = useState<Post[]>(initialPosts);
@@ -139,13 +223,7 @@ export default function SpotlightCards({
     setPosts(initialPosts);
   }, [initialPosts]);
 
-  useEffect(() => {
-    if (inView && hasMore) {
-      loadMorePosts();
-    }
-  }, [inView, hasMore]);
-
-  const loadMorePosts = async () => {
+  async function loadMorePosts() {
     const result = await getMessage(page, 12);
 
     if (result?.posts) {
@@ -166,10 +244,24 @@ export default function SpotlightCards({
         }
       }
     }
-  };
+  }
+
+  useEffect(() => {
+    if (inView && hasMore) {
+      loadMorePosts();
+    }
+  }, [inView, hasMore]);
 
   const handleDeletePost = (postId: string) => {
     setPosts((prev) => prev.filter((post) => post.id !== postId));
+  };
+
+  const handleEditPost = (postId: string, newContent: string) => {
+    setPosts((prev) =>
+      prev.map((post) =>
+        post.id === postId ? { ...post, content: newContent } : post,
+      ),
+    );
   };
 
   const formatTime = (date: Date | string) => {
@@ -224,8 +316,9 @@ export default function SpotlightCards({
       {/* Card grid */}
       <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         {posts.map((post) => {
-          const isAuthor = currentUser?.id === post.userId;
-          const isAdmin = currentUser?.role === "ADMIN";
+          const isAuthor = session?.user?.id === post.userId;
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const isAdmin = (session?.user as any)?.role === "ADMIN";
           const canDelete = isAuthor || isAdmin;
 
           const cardItem = {
@@ -244,6 +337,9 @@ export default function SpotlightCards({
               key={post.id}
               canDelete={canDelete}
               onDelete={() => handleDeletePost(post.id)}
+              onEdit={(newContent: string) =>
+                handleEditPost(post.id, newContent)
+              }
             />
           );
         })}
