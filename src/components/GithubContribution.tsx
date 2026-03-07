@@ -2,7 +2,7 @@ import { ActivityCalendar } from "react-activity-calendar";
 import { FaGithub } from "react-icons/fa6";
 import { programmingLanguages } from "@/constants";
 import { GitCommit } from "lucide-react";
-import { getGithubContribution, getGithubResponse } from "@/lib/github";
+import { getGithubContribution, getGithubResponse, getLanguageStats } from "@/lib/github";
 
 export const GithubContribution = async () => {
   const { graph: contri } = await getGithubContribution();
@@ -55,13 +55,11 @@ export const GithubRepos = async () => {
 };
 
 export const GithubLanguage = async () => {
-  const { languages } = await getGithubResponse();
+  const { languageTotals, success } = await getLanguageStats();
 
-  const sorted = [...languages.entries()].sort((a, b) => b[1] - a[1]);
+  if (!success || languageTotals.length === 0) return null;
 
-  if (sorted.length === 0) return null;
-
-  const topLanguage = sorted[0][0];
+  const topLanguage = languageTotals[0][0];
 
   const langIcon = programmingLanguages[topLanguage];
 
