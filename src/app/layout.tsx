@@ -6,6 +6,7 @@ import Preloader from "@/components/kokonutui/Preloader";
 import FooterSection from "@/components/layout/FooterSection";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "react-hot-toast";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -35,6 +36,7 @@ export default function RootLayout({
       <body
         className={`${outfit.variable} ${instrumentSerif.variable} min-h-screen flex flex-col antialiased`}
       >
+        <ScrollToTop />
         <Preloader />
         <Header />
         <main className="flex-1">{children}</main>
