@@ -107,3 +107,51 @@ export interface GraphQLResponse {
   };
   errors?: any[];
 }
+
+
+// LeetCode
+export interface LeetCodeResponse {
+  data: LeetCodeData;
+}
+
+export interface LeetCodeData {
+  allQuestionsCount: QuestionCount[];
+  matchedUser: MatchedUser | null; 
+}
+
+export interface QuestionCount {
+  difficulty: "All" | "Easy" | "Medium" | "Hard";
+  count: number;
+}
+
+export interface MatchedUser {
+  profile: UserProfile;
+  badges: Badge[];
+  languageProblemCount: LanguageStat[];
+  submitStats: SubmitStats;
+}
+
+export interface UserProfile {
+  ranking: number;
+}
+
+export interface Badge {
+  name: string;
+  icon: string; 
+}
+
+export interface LanguageStat {
+  languageName: string;
+  problemsSolved: number;
+}
+
+export interface SubmitStats {
+  acSubmissionNum: SubmissionStat[];
+  totalSubmissionNum: SubmissionStat[];
+}
+
+export interface SubmissionStat {
+  difficulty: "All" | "Easy" | "Medium" | "Hard";
+  count: number;       
+  submissions: number; 
+}
