@@ -40,7 +40,7 @@ export const getLeetCodeStats = cache(async () => {
             'Referer': 'https://leetcode.com/',
         },
         body: JSON.stringify({ query, variables: { username: "sidd_a03" } }),
-        next: { revalidate: 86400 }
+        next: { revalidate: 3600 }
     });
 
     if (!response.ok) {
