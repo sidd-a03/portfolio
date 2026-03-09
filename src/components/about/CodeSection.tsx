@@ -4,7 +4,7 @@ import { AuroraText } from '../ui/aurora-text';
 import { GithubContribution, GithubLanguage, GithubRepos, GithubCommits } from '../GithubContribution';
 import { Suspense } from 'react';
 import ShinyText from '../shiny-text/Loading';
-import { LeetCodeSolved } from '../leetcode/LeetCode';
+import { LeetCodeAccRate, LeetCodeActiveDays, LeetCodeLanguage, LeetCodeSolved } from '../leetcode/LeetCode';
 
 const GitHubStats = [
   {
@@ -43,25 +43,22 @@ const LeetCodeStats = [
       <LeetCodeSolved />
     ),
   },
-
   {
     className: "hidden lg:flex col-span-1 lg:col-span-1 lg:row-span-1",
     background: (
-      <GithubRepos />
+      <LeetCodeLanguage />
     ),
   },
-
   {
     className: "hidden lg:flex col-span-1 lg:col-span-1 lg:row-span-1",
     background: (
-      <GithubLanguage />
+      <LeetCodeActiveDays />
     ),
   },
-
   {
     className: "hidden lg:flex col-span-1 lg:col-span-1 lg:row-span-1",
     background: (
-      <GithubCommits />
+      <LeetCodeAccRate />
     ),
   },
 ];

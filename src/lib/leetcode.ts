@@ -9,13 +9,10 @@ export const getLeetCodeStats = cache(async () => {
             count
         }
         matchedUser(username: $username) {
-            profile {
-                ranking
-            }
-            badges {
-                name
-                icon
-            }
+            userCalendar {
+                streak
+                totalActiveDays
+            }   
             languageProblemCount {
                 languageName
                 problemsSolved
@@ -68,11 +65,14 @@ export const getLeetCodeStats = cache(async () => {
 
     const acceptedSubmissions = result.matchedUser?.submitStats.acSubmissionNum.find((q) => q.difficulty === "All")?.submissions || 0;
 
-    const totalSubmissionNum = result.matchedUser?.submitStats.totalSubmissionNum.find((q) => q.difficulty === "All")?.submissions || 0;
+    const totalSubmissions = result.matchedUser?.submitStats.totalSubmissionNum.find((q) => q.difficulty === "All")?.submissions || 0;
 
-    const accRate = totalSolved > 0 ? (acceptedSubmissions / totalSubmissionNum) * 100 : 0;
+    const accRate = totalSolved > 0 ? (acceptedSubmissions / totalSubmissions) * 100 : 0;
 
     const accRateFixed = accRate.toFixed(2);
+
+    const totalActiveDays = result.matchedUser?.userCalendar?.totalActiveDays || 0;
+    const streak = result.matchedUser?.userCalendar?.streak || 0;
 
     return {
         languageName,
@@ -83,7 +83,11 @@ export const getLeetCodeStats = cache(async () => {
         easySolved,
         mediumSolved,
         hardSolved,
-        accRateFixed
+        accRateFixed,
+        acceptedSubmissions,
+        totalSubmissions,
+        totalActiveDays,
+        streak
     };
 
 })

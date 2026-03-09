@@ -125,8 +125,10 @@ export interface QuestionCount {
 }
 
 export interface MatchedUser {
-  profile: UserProfile;
-  badges: Badge[];
+  userCalendar: {
+    streak: number;
+    totalActiveDays: number;
+  }
   languageProblemCount: LanguageStat[];
   submitStats: SubmitStats;
 }
