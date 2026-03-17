@@ -14,6 +14,22 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "api.dicebear.com",
+      },
+      {
+        protocol: 'https',
+        hostname: 'lastfm.freetls.fastly.net',
+      },
+      {
+        protocol: 'https',
+        hostname: 'is1-ssl.mzstatic.com',
+      },
+      {
+         protocol: 'https',
+         hostname: 'is2-ssl.mzstatic.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.mzstatic.com',
       }
     ],
   },

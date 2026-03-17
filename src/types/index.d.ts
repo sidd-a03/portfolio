@@ -39,10 +39,10 @@ interface CarouselItemProps {
   transition: any;
 }
 
-type SpotifyTrack = {
-  name: string;
+type LastFmTrack = {
+  title: string;
   artist: string;
-  image: string;
+  coverUrl: string;
   duration: number;
 };
 

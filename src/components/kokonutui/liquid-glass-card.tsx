@@ -17,8 +17,9 @@ import React from "react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { SpotifyTrack } from "@/types";
-import { siSpotify } from "simple-icons";
+import { LastFmTrack } from "@/types";
+import { siYoutubemusic } from "simple-icons";
+import { getRecentTrack } from "@/actions/lastfm";
 
 // Constants for better maintainability
 const GLASS_SHADOW_LIGHT =
@@ -189,7 +190,6 @@ function LiquidGlassCard({
 }
 
 // Demo: Music Player Card
-const TOTAL_DURATION = 120;
 const VOLUME_BAR_COUNT = 8;
 const SEEK_JUMP_SECONDS = 5;
 const TIMER_INTERVAL_MS = 1000;
@@ -244,7 +244,9 @@ type ProgressBarProps = {
 const ProgressBar = React.memo(
   ({ currentTime, totalDuration, onSeek }: ProgressBarProps) => {
     const progress =
-      (currentTime / totalDuration) * PROGRESS_PERCENTAGE_MULTIPLIER;
+      totalDuration > 0
+        ? (currentTime / totalDuration) * PROGRESS_PERCENTAGE_MULTIPLIER
+        : 0;
 
     const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
       const bar = e.currentTarget;
@@ -300,16 +302,34 @@ ProgressBar.displayName = "ProgressBar";
 export function NotificationCenter() {
   const [isPlaying, setIsPlaying] = React.useState(true);
   const [currentTime, setCurrentTime] = React.useState(MIN_TIME);
-  const [track, setTrack] = React.useState<SpotifyTrack | null>(null);
+  const [track, setTrack] = React.useState<LastFmTrack | null>(null);
+  const [totalDuration, setTotalDuration] = React.useState(0);
 
   React.useEffect(() => {
-    // Mock Spotify data to use while subscription is inactive
-    setTrack({
-      name: "Starboy",
-      artist: "The Weeknd, Daft Punk",
-      image: "https://i.scdn.co/image/ab67616d0000b2734718e2b124f79258be7bc452",
-      duration: 230000,
-    });
+    const getRecentMusic = async () => {
+      try {
+        const {title, artist, coverUrl, duration} = await getRecentTrack() as LastFmTrack;
+
+        setTrack({
+          title,
+          artist,
+          coverUrl,
+          duration
+        })
+        setTotalDuration(duration);
+
+      } catch (error) {
+        console.error("Error fetching recent music:", error);
+        setTrack({
+          title: "Starboy",
+          artist: "The Weeknd, Daft Punk",
+          coverUrl: "https://i.scdn.co/image/ab67616d0000b2734718e2b124f79258be7bc452",
+          duration: 230,
+        });
+      }
+    }
+    getRecentMusic();
+    
   }, []);
 
   React.useEffect(() => {
@@ -319,7 +339,7 @@ export function NotificationCenter() {
 
     const intervalId = setInterval(() => {
       setCurrentTime((prev) => {
-        if (prev >= TOTAL_DURATION) {
+        if (prev >= totalDuration) {
           return 0;
         }
         return prev + 1;
@@ -327,14 +347,14 @@ export function NotificationCenter() {
     }, TIMER_INTERVAL_MS);
 
     return () => clearInterval(intervalId);
-  }, [isPlaying]);
+  }, [isPlaying, totalDuration]);
 
   const handlePlayPause = () => {
     setIsPlaying((prev) => !prev);
   };
 
   const handleSeek = (newTime: number) => {
-    setCurrentTime(newTime >= TOTAL_DURATION ? 0 : newTime);
+    setCurrentTime(newTime >= totalDuration ? 0 : newTime);
     if (!isPlaying) {
       setIsPlaying(true);
     }
@@ -346,8 +366,8 @@ export function NotificationCenter() {
         <svg
             viewBox="0 0 24 24"
             className="w-5 h-5 md:w-5 md:h-5 transition-transform duration-300 group-hover:scale-110"
-            fill={`#${siSpotify.hex}`}
-            dangerouslySetInnerHTML={{ __html: siSpotify.svg }}
+            fill={`#${siYoutubemusic.hex}`}
+            dangerouslySetInnerHTML={{ __html: siYoutubemusic.svg }}
         />
         <p className="font-outfit font-medium text-sm text-zinc-600 dark:text-zinc-400">
           LAST PLAYED
@@ -357,20 +377,20 @@ export function NotificationCenter() {
         <LiquidGlassCard className="w-full max-w-[340px] sm:max-w-[400px] gap-3.5 rounded-3xl border border-zinc-200/60 bg-gradient-to-br from-zinc-50 to-zinc-100 p-5 shadow-xl dark:border-zinc-700/60 dark:from-zinc-900 dark:to-black mx-auto">
         <div className="flex items-center gap-3">
           <div className="relative mr-2 mb-4 h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-pink-400 via-pink-300 to-rose-200 shadow-lg ring-1 ring-black/5 dark:shadow-xl">
-            {track?.image && (
+            {track?.coverUrl && (
               <Image
-                alt={track.name || "Album Art"}
+                alt={track.title || "Album Art"}
                 className="h-full w-full object-cover"
-                height={64}
-                src={track.image}
-                width={64}
+                height={65}
+                src={track.coverUrl}
+                width={65}
               />
             )}
           </div>
 
           <div className="flex-1 overflow-hidden">
             <h3 className="overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-lg text-zinc-900 dark:text-white">
-              {track?.name}
+              {track?.title}
             </h3>
             <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
               {track?.artist}
@@ -384,7 +404,7 @@ export function NotificationCenter() {
           <ProgressBar
             currentTime={currentTime}
             onSeek={handleSeek}
-            totalDuration={TOTAL_DURATION}
+            totalDuration={totalDuration}
           />
 
           <div className="mt-1 flex items-center justify-between">
