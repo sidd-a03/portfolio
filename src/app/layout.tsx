@@ -22,8 +22,55 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Achinta Siddhanta",
-  description: "Achinta Siddhanta - Creative Developer",
+  metadataBase: new URL("https://achinta.in"),
+  title: {
+    default: "Achinta Siddhanta | Full Stack Developer",
+    template: "%s | Achinta Siddhanta",
+  },
+  description: "Portfolio of Achinta Siddhanta, a Full Stack Developer specializing in the MERN stack, Next.js",
+  keywords: [
+    "Achinta Siddhanta",
+    "Achinta",
+    "Siddhanta",
+    "Academy of Technology EE",
+    "AOT EE",
+    "SCEE",
+    "sidd-a03",
+    "sidd.a03",
+    "sidd_a03",
+    "sidda03",
+    "Full Stack Developer",
+    "Creative Developer",
+    "Next.js Developer",
+    "MERN Stack",
+    "Portfolio"
+  ],
+  authors: [{ name: "Achinta Siddhanta", url: "https://achinta.in" }],
+  creator: "Achinta Siddhanta",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://achinta.in",
+    title: "Achinta Siddhanta | Full Stack Developer",
+    description: "Portfolio of Achinta Siddhanta, a Full Stack Developer specializing in modern web technologies and IoT.",
+    siteName: "Achinta Siddhanta",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Achinta Siddhanta | Full Stack Developer",
+    description: "Portfolio of Achinta Siddhanta, a Full Stack Developer.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
