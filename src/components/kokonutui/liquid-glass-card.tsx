@@ -18,7 +18,6 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { SpotifyTrack } from "@/types";
-import axios from "axios";
 import { siSpotify } from "simple-icons";
 
 // Constants for better maintainability
@@ -304,28 +303,13 @@ export function NotificationCenter() {
   const [track, setTrack] = React.useState<SpotifyTrack | null>(null);
 
   React.useEffect(() => {
-    const fetchSpotify = async () => {
-      try {
-        const res = await axios.get("/api/spotify");
-
-        const item = res.data.items?.[0];
-
-        if (!item) return;
-
-        const formatted: SpotifyTrack = {
-          name: item.track.name,
-          artist: item.track.artists[0]?.name,
-          image: item.track.album.images[0]?.url,
-          duration: item.track.duration_ms,
-        };
-
-        setTrack(formatted);
-      } catch (error) {
-        console.error("Spotify fetch error:", error);
-      }
-    };
-
-    fetchSpotify();
+    // Mock Spotify data to use while subscription is inactive
+    setTrack({
+      name: "Starboy",
+      artist: "The Weeknd, Daft Punk",
+      image: "https://i.scdn.co/image/ab67616d0000b2734718e2b124f79258be7bc452",
+      duration: 230000,
+    });
   }, []);
 
   React.useEffect(() => {
