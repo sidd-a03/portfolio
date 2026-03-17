@@ -60,6 +60,14 @@ export const metadata: Metadata = {
     title: "Achinta Siddhanta | Full Stack Developer",
     description: "Portfolio of Achinta Siddhanta, a Full Stack Developer.",
   },
+  icons: {
+    icon: [
+      { url: '/assets/images/logo.png' },
+    ],
+    apple: [
+      { url: '/assets/images/logo.png' },
+    ],
+  },
   robots: {
     index: true,
     follow: true,
