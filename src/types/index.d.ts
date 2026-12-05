@@ -69,11 +69,12 @@ export interface Project {
     title: string;
     inProgress?: boolean;
     description: string;
+    isMobile?: boolean;
     imageUrl?: string;
     videoUrl?: string;
     tags: SimpleIcon[];
     githubUrl?: string;
-    liveUrl?: string;
+    liveUrl: string;
 }
 
 
