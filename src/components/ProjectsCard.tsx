@@ -2,12 +2,38 @@ import { Activity, useState } from "react";
 import { Project } from "@/types";
 import { FaGithub } from "react-icons/fa6";
 import { Link2 } from "lucide-react";
-import { Safari } from "./ui/safari";
+import { Safari, SAFARI_WIDTH, SAFARI_HEIGHT } from "./ui/safari";
 import Link from "next/link";
 import TechBadge from "./TechStackCard";
+import { Android } from "./ui/android";
+
+const WebCard = ({ videoUrl = undefined, imageUrl = undefined, liveUrl}: { videoUrl: string | undefined, imageUrl: string | undefined, liveUrl: string }) => {
+  return (
+      videoUrl ? (
+        <Safari url={liveUrl} videoSrc={videoUrl} />
+      ) : (
+        <Safari url={liveUrl} imageSrc={imageUrl} />
+      )
+  )
+}
+
+// Same box as the Safari frame so web and mobile cards line up in the grid
+const MobileCard = ({ videoUrl = undefined, imageUrl = undefined }: { videoUrl: string | undefined, imageUrl: string | undefined }) => {
+  return (
+    <div className="relative w-full" style={{ aspectRatio: `${SAFARI_WIDTH}/${SAFARI_HEIGHT}` }}>
+      <div className="absolute inset-0 flex justify-center py-3">
+        {videoUrl ? (
+          <Android videoSrc={videoUrl} className="h-full w-auto" />
+        ) : (
+          <Android src={imageUrl} className="h-full w-auto" />
+        )}
+      </div>
+    </div>
+  )
+}
 
 const ProjectsCard = ({ project }: { project: Project }) => {
-  const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+  const [_, setHoveredProject] = useState<number | null>(null);
   const [showMore, setShowMore] = useState(false);
   const [showMoreTags, setShowMoreTags] = useState(false);
   const isLocalhost = project.liveUrl?.includes("localhost");
@@ -26,11 +52,10 @@ const ProjectsCard = ({ project }: { project: Project }) => {
     >
       <div className="p-4 pb-0">
         <div className="relative w-full rounded-2xl overflow-hidden bg-[#0a0a0a] border border-white/10 transform group-hover:scale-[1.02] transition-all duration-500">
-          {project.videoUrl ? (
-            <Safari url={project.liveUrl} videoSrc={project.videoUrl} />
-          ) : (
-            <Safari url={project.liveUrl} imageSrc={project.imageUrl} />
-          )}
+          {project.isMobile ? 
+            <MobileCard videoUrl={project.videoUrl} imageUrl={project.imageUrl}  />
+            : <WebCard videoUrl={project.videoUrl} imageUrl={project.imageUrl} liveUrl={project.liveUrl} />
+          }
         </div>
       </div>
       <div className="p-8 flex flex-col flex-grow">

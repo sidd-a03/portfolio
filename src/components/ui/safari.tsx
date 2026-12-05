@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from "react"
 
-const SAFARI_WIDTH = 1203
-const SAFARI_HEIGHT = 753
+export const SAFARI_WIDTH = 1203
+export const SAFARI_HEIGHT = 753
 const SCREEN_X = 1
 const SCREEN_Y = 52
 const SCREEN_WIDTH = 1200
