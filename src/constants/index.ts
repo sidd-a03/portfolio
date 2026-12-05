@@ -1,6 +1,6 @@
 import { Book, FolderKanban, House, LinkIcon, User, } from "lucide-react";
 import { FaXTwitter, FaInstagram, FaLinkedin, FaGithub, FaBluesky } from "react-icons/fa6";
-import { ItemTypes, FileTypes, CarouselItem } from "@/types";
+import { ItemTypes, FileTypes, CarouselItem, Project } from "@/types";
 import {
   siHtml5,
   siCss,
@@ -56,6 +56,8 @@ import {
   siRender,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
+import { id, tr } from "zod/v4/locales";
+import { title } from "process";
 
 
 
@@ -248,14 +250,14 @@ export const DEFAULT_ITEMS: CarouselItem[] = [
   }
 ];
 
-export const projects = [
+export const projects: Project[] = [
     {
       id: 1,
       title: "My Portfolio",
       description: "A serverless, full-stack portfolio built with Next.js and Prisma. Features a sleek, interactive Bento grid UI and a live database-driven guestbook.",
       videoUrl: "/assets/videos/my_portfolio.mp4",
       tags: [siNextdotjs, siTailwindcss, siReact, siTypescript, siShadcnui, siPrisma, siBetterauth, siPostgresql, siVercel, siZod],
-      liveUrl: "https://achinta.in"
+      liveUrl: "https://achinta.in",
     },
     {
       id: 2,
@@ -266,6 +268,25 @@ export const projects = [
       tags: [siReact, siTailwindcss, siJavascript, siVite, siAppwrite],
       liveUrl: "https://sidd-a03-movie.vercel.app"
     },
+    {
+      id: 3,
+      title: "ResumeLens",
+      description: "Upload your PDF resume and get an AI score, the problems recruiters notice first, missing keywords, rewritten bullet points and a match against any job description.",
+      imageUrl: "/assets/images/ResumeLens.png",
+      tags: [siTypescript, siTurborepo, siNextdotjs, siReact, siNestjs, siExpress, siZod, siPrisma, siPostgresql, siRedis, siUpstash, siBetterauth, siRender],
+      githubUrl: "https://github.com/sidd-a03/resume_analyzer",
+      liveUrl: "https://resumelens.achinta.in/"
+    },
+    {
+      id: 4,
+      title: "ResumeLens Android",
+      description: "The Android app for ResumeLens, built with Expo. Score and fix your resume from your phone, and get push notifications through Firebase Cloud Messaging.",
+      imageUrl: "/assets/images/ResumeLens-mobile.jpeg",
+      isMobile: true,
+      tags: [siTypescript, siExpo, siReact, siFirebase, siBetterauth],
+      githubUrl: "https://github.com/sidd-a03/resume_analyzer",
+      liveUrl: "https://github.com/sidd-a03/resume_analyzer/releases/latest"
+    }
   ];
 
 
